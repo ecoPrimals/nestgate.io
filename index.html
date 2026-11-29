@@ -400,7 +400,8 @@ main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:1
       <div class="heartbeat"></div>
       <span>nestgate.io</span>
       <span class="prism">//\\</span>
-      <span style="color:#576574">Klein face — cis=trans — inside=outside</span>
+      <span style="color:#86efac;font-weight:600">THE TUBE BODY — 8 Pulled-Up Layers · ✚ Cross-Pole (up ⟳ · down ⟲ · near ⇄ · ⇆ far)</span>
+      <a href="https://hud.primals.eco/" style="margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid rgba(250,204,21,.5);color:#fde68a;text-decoration:none;font-size:11px">🧿 Full HUD · hud.primals.eco</a>
     </div>
     <div class="stats" id="stats">loading...</div>
   </div>
@@ -827,7 +828,7 @@ setInterval(rotatePainting, 20000);
       kAll = document.getElementById('key-all'), kNone = document.getElementById('key-none'), kKlein = document.getElementById('key-klein'), kLayers = document.getElementById('key-layers'),
       bNear = document.getElementById('bar-near'), bFar = document.getElementById('bar-far');
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var klein = false, view = 'corona', anchorLon = null, told = null, rest = '';
+  var klein = false, view = 'layers', anchorLon = null, told = null, rest = '';
   var LAYERS = {}, ITEMS = [];
   Array.prototype.forEach.call(board.querySelectorAll('.layer'), function(el){
     LAYERS[el.getAttribute('data-layer')] = {name: el.getAttribute('data-layer'), el: el, huds: [], spot: null};
@@ -1058,11 +1059,12 @@ setInterval(rotatePainting, 20000);
     L.el.classList.add('here'); setTimeout(function(){ L.el.classList.remove('here'); }, 2400);
   }
   function fromHash(){
-    var names = null, k = false, v = 'corona', ours = false;
+    var names = null, k = false, v = 'layers', ours = false;
     location.hash.slice(1).split('&').forEach(function(t){
       if (/^huds=/.test(t)) { names = decodeURIComponent(t.slice(5)).split(','); ours = true; }
       else if (t === 'klein') { k = true; ours = true; }
       else if (t === 'layers') { v = 'layers'; ours = true; }
+      else if (t === 'corona') { v = 'corona'; ours = true; }
     });
     if (!ours) return false;                       // #top, #down and the like are not ours
     klein = k; view = v; names = names || [];
@@ -1084,11 +1086,27 @@ setInterval(rotatePainting, 20000);
   });
   kAll.addEventListener('click', function(){ HUDS.forEach(function(h){ if (!h.state) h.state = 1; }); paint(); });
   kNone.addEventListener('click', function(){ HUDS.forEach(function(h){ h.state = 0; }); paint(); });
-  kKlein.addEventListener('click', function(){ klein = !klein; paint(); });
+  kKlein.addEventListener('click', function(){
+    klein = !klein; paint();
+    broadcastCoronaState({mark:'??', target:'klein', layer:'brain', mode:klein?'1':'0', ts:Date.now()});
+    if (window.GaiaStereoChiasm && window.GaiaStereoChiasm.shiftCrossPole) window.GaiaStereoChiasm.shiftCrossPole(klein);
+  });
   kLayers.addEventListener('click', function(){ view = view === 'layers' ? 'corona' : 'layers'; paint(); });
   // near and far: the two sides the face is seen from. far is the inverted face - the same thing the invert key does
-  pressable(bNear, function(){ if (klein) { klein = false; paint(); } });
-  pressable(bFar, function(){ if (!klein) { klein = true; paint(); } });
+  pressable(bNear, function(){
+    if (klein) {
+      klein = false; paint();
+      broadcastCoronaState({mark:'??', target:'klein', layer:'brain', mode:'0', ts:Date.now()});
+      if (window.GaiaStereoChiasm && window.GaiaStereoChiasm.shiftCrossPole) window.GaiaStereoChiasm.shiftCrossPole(false);
+    }
+  });
+  pressable(bFar, function(){
+    if (!klein) {
+      klein = true; paint();
+      broadcastCoronaState({mark:'??', target:'klein', layer:'brain', mode:'1', ts:Date.now()});
+      if (window.GaiaStereoChiasm && window.GaiaStereoChiasm.shiftCrossPole) window.GaiaStereoChiasm.shiftCrossPole(true);
+    }
+  });
   Array.prototype.forEach.call(stage.querySelectorAll('.bar[data-say]'), function(b){
     function words(){ tell(b.getAttribute('data-say')); }
     b.addEventListener('mouseenter', words); b.addEventListener('focus', words);
@@ -1156,7 +1174,7 @@ setInterval(rotatePainting, 20000);
   if (!fromHash()) paint();
 })();
 </script>
-<script src="./static/js/stereo-chiasm.js?v=1"></script>
+<script src="./static/js/stereo-chiasm.js?v=4"></script>
 <!-- HUD-OVERLAY:END -->
 </body>
 </html>
