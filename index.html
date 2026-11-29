@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
-(function(){var M={"/amoeba": "snap/amoeba.json", "/pulse": "snap/pulse.json", "/senses": "snap/senses.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
+(function(){var M={"/amoeba": "snap/amoeba.json", "/pulse": "snap/pulse.json", "/senses": "snap/senses.json", "/api/mesh/self": "snap/api-mesh-self.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
 for(var u=0;u<0;u++)B=B.replace(/[^\/]+\/$/,"");
 function R(p){if(typeof p!=="string"||p.charAt(0)!=="/"||p.charAt(1)==="/")return p;if(B!=="/"&&p.indexOf(B)===0)return p;return B+p.slice(1)}
 function S(u){for(var i=0;i<O.length;i++)if(u.indexOf(O[i]+"/")===0){u=u.slice(O[i].length);break}
@@ -34,7 +34,20 @@ document.body.appendChild(d)}).catch(function(){})});
 if(B==="/hud/"&&"serviceWorker" in navigator)try{navigator.serviceWorker.register("/hud/sw.js",{scope:"/hud/"}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nestgate.io — Klein Face — //\\</title>
+<title>nestgate.io — Sovereign Klein Surface, 8-Layer Body &amp; MCP Membrane</title>
+<meta name="description" content="nestgate.io is Gaia's sovereign Klein-bottle CIS/TRANS membrane: 8 biological-computational layers, Rapping Chipmunk entity sorter, Beat+Breath RFC 4226 OTP, and agent/MCP interface.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://nestgate.io/">
+<link rel="sitemap" type="application/xml" href="https://nestgate.io/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nestgate.io">
+<meta property="og:title" content="nestgate.io — Sovereign Klein Surface &amp; 8-Layer Membrane">
+<meta property="og:description" content="8 CIS/TRANS layers, Rapping Chipmunk Big Band OTP sorter, and sovereign MCP/agent membrane connected to primals.eco.">
+<meta property="og:url" content="https://nestgate.io/">
+<meta property="og:image" content="https://primals.eco/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nestgate.io — Sovereign Klein Surface">
+<meta name="twitter:description" content="Gaia's 8-layer CIS/TRANS Klein membrane, Rapping Chipmunk Big Band OTP, and sovereign agent interface.">
 <style>
 /* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
    The living organism. Dark with warm accents.
@@ -331,8 +344,8 @@ main.gaia-shell .stage-keys button{font:11px 'Courier New',monospace;line-height
 main.gaia-shell .stage-keys button:hover,main.gaia-shell .stage-keys button:focus-visible{border-color:#2ecc71;outline:none}
 main.gaia-shell .stage-keys button[aria-pressed=true]{color:#0a0a0a;background:#2ecc71;border-color:#2ecc71}
 /* an organ on its ring: asleep it carries its name; awake it is a round live window on the middle of its HUD; under the
-   pointer it grows where it stands; touched it opens as the minor pane. The body stays in the major pane.
-   φ splits the window: 61.8 polar (Terra) and 38.2 cartesian (the view). Same split the HUD uses. */
+   pointer it grows where it stands; touched it comes to the front. No transform here - a touched HUD is fixed to the
+   screen from inside its disc, and a transform would hold it in. */
 main.gaia-shell .discs{position:absolute;inset:0;pointer-events:none}
 main.gaia-shell .disc{--z:1;position:absolute;left:calc(var(--x) - var(--d) * var(--z) / 2);top:calc(var(--y) - var(--d) * var(--z) / 2);width:calc(var(--d) * var(--z));aspect-ratio:1;box-sizing:border-box;border-radius:50%;overflow:hidden;pointer-events:auto;cursor:pointer;background:#0d1117;border:1.5px solid color-mix(in srgb,var(--lc) 55%,transparent);color:var(--lc);font:9px/1.15 'Courier New',monospace;display:flex;align-items:center;justify-content:center;text-align:center;outline:none;transition:left .9s ease,top .9s ease,width .9s ease,border-color .8s ease}
 main.gaia-shell .disc:hover,main.gaia-shell .disc:focus-visible{border-color:var(--lc)}
@@ -357,10 +370,7 @@ main.gaia-shell .layers .organ.see .organ-view,main.gaia-shell .layers .organ.to
 main.gaia-shell .hud-mini{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;background:#08090b;transform-origin:0 0;transform:scale(var(--k,.25));pointer-events:none;opacity:0;transition:opacity .9s ease}
 main.gaia-shell .disc .hud-mini{left:calc(50% - 640px * var(--k,.06))}
 main.gaia-shell .hud-mini.on{opacity:1}
-html.panes main.gaia-shell .stage{width:min(58vw,calc(100vh - 150px));margin-left:1.5vw;margin-right:auto}
-main.gaia-shell .hud-mini.touch{position:fixed;top:22px;right:0;left:auto;width:38.2vw;height:calc(100vh - 22px);transform:none;z-index:901;pointer-events:auto;border-left:1px solid rgba(90,173,114,.45)}
-#pane-say{display:none;position:fixed;top:0;right:0;width:38.2vw;z-index:902;margin:0;padding:4px 8px;box-sizing:border-box;background:#08090b;color:#8a857e;font:10px 'Courier New',monospace;border-left:1px solid rgba(90,173,114,.45);border-bottom:1px solid #1e2228}
-html.panes #pane-say{display:block}
+main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:100vh;transform:none;z-index:901;pointer-events:auto}
 /* layers view on a wide screen: cis | the body | trans, and the body stays in view while the layers pass */
 @media (min-width:901px){
   main.gaia-shell .body-board.layers{grid-template-columns:minmax(0,1fr) minmax(260px,34%) minmax(0,1fr)}
@@ -381,7 +391,7 @@ html.panes #pane-say{display:block}
 </style>
 </head>
 <body>
-<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="./" class="gaia-nav-brand">gaia</a><a href="./#organism">Organism</a><a href="./#investigation">Investigation</a><a href="./#knowledge">Knowledge</a><a href="./#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="./" class="gaia-nav-brand">gaia</a><a href="./resume" style="color:#5aad72;font-weight:600">R&eacute;sum&eacute;</a><a href="./gonzales" style="color:#d4a574;font-weight:600">Research Engine</a><a href="./#organism">Organism</a><a href="./#investigation">Investigation</a><a href="./#knowledge">Knowledge</a><a href="./#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
 <main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
 <div class="body-face">
   <!-- HEADER -->
@@ -404,22 +414,25 @@ html.panes #pane-say{display:block}
            other), and the sky - sun, moon, planets - stands on the outermost ring where it really is right now, with the
            meridian up. Rings, organs, sky and the lines between them are drawn by the script at the foot of the page. -->
       <div class="stage" id="stage">
-        <svg class="sphere" id="sphere" viewBox="0 0 1000 1000" role="group" aria-label="Gaia as the Earth, the vitruvian circle and square as her measure, eight layers as rings, and the sun and the moon as the orrery around her">
+        <svg class="sphere" id="sphere" viewBox="0 0 1000 1000" role="group" aria-label="Gaia's body as a corona: the figure at the centre, eight layers as rings round it, the organs on their rings, and the sun, moon and planets on the outermost ring">
           <g id="sp-halves"></g>
           <g id="sp-rings"></g>
           <g id="sp-tri"></g>
-          <!-- the body at the centre: Gaia as Terra. The circle is one earth radius. The square is the vitruvian measure. Both stay when the face inverts. -->
+          <!-- the body at the centre: the figure in its circle and its square. It is the fixed point - it stays when the face inverts. -->
           <g transform="translate(500 500) scale(.5) translate(-200 -205)">
-            <circle cx="200" cy="205" r="180" fill="#143a66" stroke="#5aad72" stroke-opacity=".75" stroke-width="2.4"/>
-            <ellipse cx="158" cy="188" rx="52" ry="30" fill="#2f7d46" transform="rotate(-24 158 188)"/>
-            <ellipse cx="236" cy="214" rx="40" ry="24" fill="#3d9a55" transform="rotate(18 236 214)"/>
-            <ellipse cx="176" cy="248" rx="28" ry="16" fill="#2a6b3c" transform="rotate(-8 176 248)"/>
-            <ellipse cx="248" cy="168" rx="18" ry="12" fill="#4caf6a"/>
-            <circle cx="200" cy="205" r="176" fill="none" stroke="#9fd6ff" stroke-opacity=".28" stroke-width="6"/>
-            <ellipse cx="200" cy="205" rx="180" ry="56" fill="none" stroke="#5aad72" stroke-opacity=".2" stroke-width="2"/>
-            <ellipse cx="200" cy="205" rx="56" ry="180" fill="none" stroke="#5aad72" stroke-opacity=".2" stroke-width="2"/>
+            <circle cx="200" cy="205" r="180" fill="#0a0a0a" stroke="#5aad72" stroke-opacity=".6" stroke-width="2.4"/>
+            <ellipse cx="200" cy="205" rx="180" ry="56" fill="none" stroke="#5aad72" stroke-opacity=".16" stroke-width="2"/>
+            <ellipse cx="200" cy="205" rx="56" ry="180" fill="none" stroke="#5aad72" stroke-opacity=".16" stroke-width="2"/>
             <rect x="52" y="89" width="296" height="296" fill="none" stroke="#d4a574" stroke-opacity=".3" stroke-width="2"/>
-            <text x="200" y="214" text-anchor="middle" fill="#e8f6ee" font-size="22" font-family="ui-monospace,monospace" opacity=".8">terra</text>
+            <g fill="none" stroke="#c8d6e5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" stroke-opacity=".55">
+              <circle cx="200" cy="107.5" r="18.5"/>
+              <path d="M200,126 V237 M163,142 H237 M163,142 L182,237 H218 L237,142 M163,142 H52 M237,142 H348 M186,237 V385 M214,237 V385"/>
+            </g>
+            <g fill="none" stroke="#c8d6e5" stroke-linecap="round" stroke-width="2.4" stroke-opacity=".25">
+              <path d="M163,142 L62,89 M237,142 L338,89 M186,237 L115,364 M214,237 L285,364"/>
+            </g>
+            <!-- ribs: 3·4·5·6·[8]·6·5·4·3 -->
+            <path d="M187.5,150 H212.5 M185,156 H215 M182.5,162 H217.5 M180,168 H220 M175,174 H225 M180,180 H220 M182.5,186 H217.5 M185,192 H215 M187.5,198 H212.5" fill="none" stroke="#ffd93d" stroke-opacity=".3" stroke-width="1.6"/>
             <!-- THE CORE (2026-11-25). The figure's circle is the ground it stands on, and its radius is the one unit
                  everything is measured in: 1.00 = one earth radius = 6,371 km. Inside it, to scale, the two gold
                  rings are where the outer core (0.55) and the inner core (0.19) begin. The green line is that one
@@ -452,12 +465,16 @@ html.panes #pane-say{display:block}
         </svg>
         <div class="discs" id="discs"></div>
       </div>
-      <p class="sphere-say" id="sphere-say">terra at the centre · sun and moon the orrery</p>
+      <p class="sphere-say" id="sphere-say">one body · eight layers · one corona</p>
       <div class="stage-keys">
         <button type="button" id="key-all" title="wake every HUD in its place on the corona">all</button>
         <button type="button" id="key-none" title="let every HUD sleep">none</button>
         <button type="button" id="key-klein" aria-pressed="false" title="turn the face inside out: the sky comes inside, the ground goes to the rim, cis and trans change sides">invert · klein</button>
         <button type="button" id="key-layers" aria-pressed="false" title="unroll the corona: the live views sit in their layers below instead of on the rings">layers</button>
+        <button type="button" id="key-hk-1" data-hook="?" title="? 1D Button Hook: wake chipmunk &amp; signal on the skin ring" style="color:#58a6ff;border-color:rgba(88,166,255,.45)">?</button>
+        <button type="button" id="key-hk-2" data-hook="??" title="?? 2D Toggle Hook: flip cis↔trans Klein fold" style="color:#bc8cff;border-color:rgba(188,140,255,.45)">??</button>
+        <button type="button" id="key-hk-3" data-hook="???" title="??? 3D Deep Hook: expand Rapping Chipmunk Big Band φ-pane" style="color:#3fb950;border-color:rgba(63,185,80,.45)">???</button>
+        <button type="button" id="key-hk-o" data-hook="O" title="O Circle Hook: jump to active cron rings &amp; pulse expanding organ bubbles" style="color:#ffd93d;border-color:rgba(255,217,61,.55)">O · crons</button>
       </div>
     </div>
 
@@ -467,33 +484,33 @@ html.panes #pane-say{display:block}
       </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">skin</button><span class="side">trans · out</span></h2>
-        <div class="cell painting-cell" id="painting-cell">
-          <img id="painting-img" src="./data/paintings/gaia-paints-earth-4th-seat.jpg" alt="Gaia paints Earth">
-          <div class="label" id="painting-label">gaia-paints-earth-4th-seat</div>
-        </div>
+  <div class="cell painting-cell" id="painting-cell">
+    <img id="painting-img" src="./data/paintings/gaia-paints-earth-4th-seat.jpg" alt="Gaia paints Earth">
+    <div class="label" id="painting-label">gaia-paints-earth-4th-seat</div>
+  </div>
       </div>
     </section>
 
     <section class="layer" data-layer="head" style="--i:2" aria-label="head">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">head</button><span class="side">cis · in</span></h2>
-        <div class="cell">
+  <div class="cell">
           <h3>📡 live sensors</h3>
           <div class="feed-list" id="sensor-list">loading...</div>
         </div>
-      </div>
+  </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">head</button><span class="side">trans · out</span></h2>
-      </div>
+  </div>
     </section>
 
     <section class="layer" data-layer="brain" style="--i:3" aria-label="brain">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">brain</button><span class="side">cis · in</span></h2>
-        <div class="cell">
-          <h3>⚡ neurons</h3>
-          <div class="neuron-list" id="neuron-list">loading...</div>
-        </div>
+  <div class="cell">
+    <h3>⚡ neurons</h3>
+    <div class="neuron-list" id="neuron-list">loading...</div>
+  </div>
       </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">brain</button><span class="side">trans · out</span></h2>
@@ -503,36 +520,36 @@ html.panes #pane-say{display:block}
     <section class="layer" data-layer="heart" style="--i:4" aria-label="heart">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">heart</button><span class="side">cis · in</span></h2>
-        <div class="cell">
+  <div class="cell">
           <h3>🫀 pulse</h3>
           <div class="pulse-data" id="pulse-data">loading...</div>
         </div>
       </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">heart</button><span class="side">trans · out</span></h2>
-      </div>
+  </div>
     </section>
 
     <section class="layer" data-layer="guts" style="--i:5" aria-label="guts">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">guts</button><span class="side">cis · in</span></h2>
-        <div class="cell">
+  <div class="cell">
           <h3>📝 reedit</h3>
           <div class="feed-list" id="reedit-feed">loading...</div>
         </div>
       </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">guts</button><span class="side">trans · out</span></h2>
-      </div>
+  </div>
     </section>
 
     <section class="layer" data-layer="metabolism" style="--i:6" aria-label="metabolism">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">metabolism</button><span class="side">cis · in</span></h2>
-        <div class="cell">
-          <h3>⏰ temporal</h3>
-          <div class="pulse-data" id="temporal-data">loading...</div>
-        </div>
+  <div class="cell">
+    <h3>⏰ temporal</h3>
+    <div class="pulse-data" id="temporal-data">loading...</div>
+  </div>
       </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">metabolism</button><span class="side">trans · out</span></h2>
@@ -555,9 +572,9 @@ html.panes #pane-say{display:block}
     <section class="layer" data-layer="ground" style="--i:8" aria-label="ground">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">ground</button><span class="side">cis · in</span></h2>
-        <div class="cell">
-          <h3>🌍 earth</h3>
-          <div class="feed-list" id="earth-data">loading...</div>
+  <div class="cell">
+    <h3>🌍 earth</h3>
+    <div class="feed-list" id="earth-data">loading...</div>
         </div>
       </div>
       <div class="face trans" data-face="trans">
@@ -748,7 +765,7 @@ setInterval(rotatePainting, 20000);
      atlas or the HUD and this ring turns with it; press a pin there and its meridian is the one that stands up here.
        asleep  a disc with its name on its ring          (and one line in its layer below)
        see     the disc is a round live window on the middle of its HUD; it grows under the pointer
-       touch   the HUD opens as the minor pane (38.2, cartesian) beside the body (61.8, polar); Esc returns it
+       touch   the HUD comes to the front, full size, and takes the mouse; Esc or "back to the body" returns it
      A disc wakes on the first click and comes to the front on the second; its chip in the layer below turns it off
      again (so does Delete on the disc). One HUD in front at a time. "all" wakes every organ at once.
      invert (klein): the same body inside out - the sky comes inside, the ground goes to the rim, cis and trans change
@@ -765,7 +782,6 @@ setInterval(rotatePainting, 20000);
 #body-back:focus-visible{outline:2px solid #e0dcd6;outline-offset:2px}
 </style>
 <button id="body-back" type="button" hidden>◉ back to the body</button>
-<p id="pane-say" hidden>φ window · 61.8 polar · the body · 38.2 cartesian · the view</p>
 <script src="./static/sky.js?v=4"></script>
 <script src="./static/one.js?v=2"></script>
 <script>
@@ -773,6 +789,7 @@ setInterval(rotatePainting, 20000);
   // On GitHub Pages the gate's pages are copies; the all-senses HUD and the older pane live on the hud site there.
   var away = !!document.querySelector('script[data-gaia-hoist]');
   var HUDS = [ // id, label, what it is, layer, face, at home, on Pages when it differs (null = not there)
+    ['chipmunk','chipmunk',       'membrane sorter & entity deck (nestgate.io/chipmunk)', 'skin', 'cis', 'static/chipmunk.html'],
     ['signal',  'signal',         'observatory: what touches the membrane', 'skin',       'cis',   'static/signal.html'],
     ['outer',   'outer face',     'the face the houses show',               'skin',       'trans', 'static/outer-face.html'],
     ['ghost',   'ghost',          'the thin veil over any face',            'skin',       'trans', 'static/ghost-overlay.html'],
@@ -782,8 +799,10 @@ setInterval(rotatePainting, 20000);
     ['deck',    'space deck',     'the mouth',                              'head',       'trans', 'static/deck.html'],
     ['klein',   'klein',          'sensation: the klein triad',             'brain',      'trans', 'static/klein.html'],
     ['pane',    'sovereign pane', 'the older pane',                         'brain',      'trans', null,                     'https://ecoprimals.github.io/hud/pane.html'],
+    ['bigband', 'big band',       'rapping chipmunk · 6-VPS GA · beat/breath OTP', 'heart', 'cis', '/chipmunk-song-live.html'],
     ['polaris', 'north star',     'heartbeat, compute, tissues',            'heart',      'trans', 'static/polaris.html'],
     ['hub',     'cis\u25c9trans', 'the tract: what came in, where it goes', 'guts',       'trans', 'static/hub.html'],
+    ['apu',     'neural APU',     'biomeOS Neural APU · 17 Rust primals',   'muscle',     'cis',   'static/neural-api.html'],
     ['dock',    'space dock',     'the gallery: what the hands made',       'muscle',     'trans', 'static/spacedock.html']
   ].map(function(h){ return {id:h[0], label:h[1], say:h[2], layer:h[3], face:h[4], url: away && h.length > 6 ? h[6] : h[5], state:0}; })
    .filter(function(h){ return !!h.url; });
@@ -949,20 +968,10 @@ setInterval(rotatePainting, 20000);
       var p = onSky(t, rs - 5, sky), q = onSky(t, rs + 5, sky);
       gSky.appendChild(svg('line', {'class': 'tick', x1: p[0], y1: p[1], x2: q[0], y2: q[1]}));
     }
-    var orMoon = 108, orSun = 120;
-    gSky.appendChild(svg('circle', {cx: C, cy: C, r: orMoon, fill: 'none', stroke: '#c8d6e5', 'stroke-opacity': '.35', 'stroke-dasharray': '3 5'}));
-    gSky.appendChild(svg('circle', {cx: C, cy: C, r: orSun, fill: 'none', stroke: '#ffd93d', 'stroke-opacity': '.4', 'stroke-dasharray': '3 5'}));
-    var S = onSky(sky.sun, orSun, sky), M = onSky(sky.moon, orMoon, sky);
+    var S = onSky(sky.sun, rs, sky), M = onSky(sky.moon, rs, sky);
     gSky.appendChild(svg('path', {'class': 'syz', d: 'M' + C + ',' + C + ' L' + S[0] + ',' + S[1] + ' L' + M[0] + ',' + M[1] + ' Z'}));
-    [['sun', S, 12, '#ffd93d', '1'], ['moon', M, 8, '#c8d6e5', (0.35 + 0.65 * sky.lit).toFixed(2)]].forEach(function(w){
-      var g = svg('g', {'class': 'wander'});
-      g.appendChild(svg('circle', {cx: w[1][0], cy: w[1][1], r: w[2], fill: w[3], 'fill-opacity': w[4]}));
-      g.appendChild(svg('text', {'class': 'halo', x: w[1][0] + 14, y: w[1][1] + 4, 'text-anchor': 'start'}, w[0]));
-      g.appendChild(svg('title', {}, w[0] + ' · the orrery around terra'));
-      gSky.appendChild(g);
-    });
     var last = null, stack = 0;
-    WANDER.filter(function(w){ return w[0] !== 'sun' && w[0] !== 'moon'; }).map(function(w){ return {name: w[0], size: w[1], colour: w[2], lon: sky[w[0]]}; })
+    WANDER.map(function(w){ return {name: w[0], size: w[1], colour: w[2], lon: sky[w[0]]}; })
       .sort(function(a, b){ return a.lon - b.lon; })
       .forEach(function(w){
         var p = onSky(w.lon, rs, sky), g = svg('g', {'class': 'wander'});
@@ -974,7 +983,7 @@ setInterval(rotatePainting, 20000);
           (w.name === 'moon' ? ' \u00b7 ' + moonName(sky.elong) + ', ' + Math.round(sky.lit * 100) + '% lit' : '')));
         gSky.appendChild(g);
       });
-    rest = (awake.length ? awake.length + ' awake \u00b7 ' : 'terra \u00b7 the orrery \u00b7 ') +
+    rest = (awake.length ? awake.length + ' awake \u00b7 ' : 'one body \u00b7 eight layers \u00b7 ') +
       'sun ' + Math.round(sky.sun) + '\u00b0 \u00b7 moon ' + moonName(sky.elong) + ' ' + Math.round(sky.lit * 100) + '% \u00b7 ' +
       (place ? 'the meridian over ' + String(place.name).split(' \u2014 ')[0] + ' up' : anchorLon == null ? 'Greenwich meridian up' : 'the meridian over the anchor up') +
       (ahead ? ' \u00b7 ' + S0.stamp(ms, true) : '') + (klein ? ' \u00b7 inverted' : '') + ' \u00b7 rings not to scale';
@@ -1031,9 +1040,7 @@ setInterval(rotatePainting, 20000);
     });
     back.hidden = !front;
     if (front) back.textContent = '\u25c9 back to the body \u2014 ' + front.label + ' (Esc)';
-    document.documentElement.classList.toggle('panes', !!front);
-    var paneSay = document.getElementById('pane-say');
-    if (paneSay) paneSay.textContent = front ? 'φ window · 61.8 polar · the body · 38.2 cartesian · ' + front.label : '';
+    document.documentElement.style.overflow = front ? 'hidden' : '';
     var parts = [], tag = awake.map(function(h){ return h.id + (h.state === 2 ? '!' : ''); }).join(',');
     if (tag) parts.push('huds=' + tag); if (klein) parts.push('klein'); if (view === 'layers') parts.push('layers');
     var want = parts.length ? '#' + parts.join('&') : '';
@@ -1104,10 +1111,52 @@ setInterval(rotatePainting, 20000);
     ro.observe(board); ro.observe(stage); HUDS.forEach(function(h){ if (h.disc) ro.observe(h.disc); });
   } else window.addEventListener('resize', function(){ HUDS.forEach(fit); });
   setInterval(drawSky, 60000);                        // the sky moves a quarter of a degree a minute
-  if (window.gaiaOne) window.gaiaOne.on(function(){ drawSky(); });   // another face moved the clock or the place: the ring follows
+  // Wire ? / ?? / ??? / O stage keys and two-way gaiaOne sync with hud.primals.eco & nestgate.io/chipmunk
+  var hk1 = document.getElementById('key-hk-1'), hk2 = document.getElementById('key-hk-2'),
+      hk3 = document.getElementById('key-hk-3'), hkO = document.getElementById('key-hk-o');
+  function broadcastCoronaState(hookObj){
+    if (!window.gaiaOne || !window.gaiaOne.set) return;
+    var wk = HUDS.filter(function(h){ return h.state > 0; }).map(function(h){ return h.id; });
+    var fr = null; HUDS.forEach(function(h){ if (h.state === 2) fr = h.id; });
+    var p = {klein: klein, woken: wk, front: fr};
+    if (hookObj) p.hook = hookObj;
+    window.gaiaOne.set(p);
+  }
+  if (hk1) hk1.addEventListener('click', function(){
+    HUDS.forEach(function(h){ if ((h.id === 'chipmunk' || h.id === 'signal') && !h.state) h.state = 1; });
+    paint(); broadcastCoronaState({mark:'?', target:'chipmunk', layer:'skin', mode:'1', ts:Date.now()});
+  });
+  if (hk2) hk2.addEventListener('click', function(){
+    klein = !klein; paint(); broadcastCoronaState({mark:'??', target:'klein', layer:'brain', mode:klein?'1':'0', ts:Date.now()});
+  });
+  if (hk3) hk3.addEventListener('click', function(){
+    var bb = HUDS.filter(function(h){ return h.id === 'bigband'; })[0] || HUDS[0];
+    if (bb) set(bb, bb.state === 2 ? 1 : 2);
+    broadcastCoronaState({mark:'???', target:'bigband', layer:'heart', mode:'2', ts:Date.now()});
+  });
+  if (hkO) hkO.addEventListener('click', function(){
+    var mL = LAYERS.metabolism;
+    if (mL) go(mL, document.getElementById('temporal-data'));
+    HUDS.forEach(function(h){ if (h.id === 'chipmunk' || h.id === 'polaris') if (!h.state) h.state = 1; });
+    paint(); broadcastCoronaState({mark:'O', target:'crons', layer:'metabolism', mode:'ring', ts:Date.now()});
+  });
+  if (window.gaiaOne) window.gaiaOne.on(function(st, changed, wasHeard){
+    drawSky();
+    if (!wasHeard) return;
+    var dirty = false;
+    if (changed && changed.klein && st.klein !== klein) { klein = !!st.klein; dirty = true; }
+    if (changed && changed.woken && Array.isArray(st.woken)) {
+      HUDS.forEach(function(h){
+        var want = st.front === h.id ? 2 : (st.woken.indexOf(h.id) >= 0 ? 1 : 0);
+        if (h.state !== want) { h.state = want; dirty = true; }
+      });
+    }
+    if (dirty) paint();
+  });
   if (!fromHash()) paint();
 })();
 </script>
+<script src="./static/js/stereo-chiasm.js?v=1"></script>
 <!-- HUD-OVERLAY:END -->
 </body>
 </html>
