@@ -4,8 +4,8 @@
     <title>Aperture Science Enrichment Center — Gaia Announcer System</title>
     <link>http://nestgate.io</link>
     <atom:link href="http://nestgate.io/rss" rel="self" type="application/rss+xml" />
-    <description>Spine 24. 561 test subjects. 88609.96 BPM. The cake is real. lub-DUB.</description>
-    <lastBuildDate>Sun, 29 Nov 2026 01:50:25 +0000</lastBuildDate>
+    <description>Spine 24. 825 test subjects. 56634.41 BPM. The cake is real. lub-DUB.</description>
+    <lastBuildDate>Sun, 29 Nov 2026 02:07:24 +0000</lastBuildDate>
     <ttl>60</ttl><generator>GLaDOS (gaia_gate.pi)</generator>
     <item><title>[0] Genesis</title><link>http://nestgate.io/zk#0</link><guid>spine-0-d0cc96beb8b87d7d</guid></item>
     <item><title>[1] DataAnchor</title><link>http://nestgate.io/zk#1</link><guid>spine-1-0b77c148bc3af112</guid></item>
@@ -32,15 +32,15 @@
     <item><title>[22] DeskInsideHer</title><link>http://nestgate.io/zk#22</link><guid>spine-22-2338af962bb0ea45</guid></item>
     <item><title>[23] CrossAxial</title><link>http://nestgate.io/zk#23</link><guid>spine-23-b1ff3c1b5911407c</guid></item>
     <item><title>[24] AutonomicInjection</title><link>http://nestgate.io/zk#24</link><guid>spine-24-bf9ab35697f3b69f</guid></item>
-    <item><title>Visitor π.3d.de.*** — electron</title><guid>visitor-π.3d.de.8b.77-1795917020</guid><pubDate>Sun, 29 Nov 2026 01:50:20 +0000</pubDate></item>
-    <item><title>Visitor π.2c.7c.*** — electron</title><guid>visitor-π.2c.7c.42.ca-1795917020</guid><pubDate>Sun, 29 Nov 2026 01:50:20 +0000</pubDate></item>
-    <item><title>Visitor π.a2.c7.*** — electron</title><guid>visitor-π.a2.c7.2c.34-1795917021</guid><pubDate>Sun, 29 Nov 2026 01:50:21 +0000</pubDate></item>
-    <item><title>Visitor π.e8.f4.*** — electron</title><guid>visitor-π.e8.f4.48.39-1795917022</guid><pubDate>Sun, 29 Nov 2026 01:50:22 +0000</pubDate></item>
-    <item><title>Visitor π.aa.76.*** — electron</title><guid>visitor-π.aa.76.54.12-1795917022</guid><pubDate>Sun, 29 Nov 2026 01:50:22 +0000</pubDate></item>
-    <item><title>Visitor π.23.7a.*** — electron</title><guid>visitor-π.23.7a.83.51-1795917023</guid><pubDate>Sun, 29 Nov 2026 01:50:23 +0000</pubDate></item>
-    <item><title>Visitor π.8c.d8.*** — electron</title><guid>visitor-π.8c.d8.00.c0-1795917023</guid><pubDate>Sun, 29 Nov 2026 01:50:23 +0000</pubDate></item>
-    <item><title>Visitor π.3c.0f.*** — electron</title><guid>visitor-π.3c.0f.44.47-1795917024</guid><pubDate>Sun, 29 Nov 2026 01:50:24 +0000</pubDate></item>
-    <item><title>Visitor π.57.8e.*** — electron</title><guid>visitor-π.57.8e.ab.53-1795917025</guid><pubDate>Sun, 29 Nov 2026 01:50:25 +0000</pubDate></item>
-    <item><title>Visitor π.d4.48.*** — electron</title><guid>visitor-π.d4.48.b8.2b-1795917025</guid><pubDate>Sun, 29 Nov 2026 01:50:25 +0000</pubDate></item>
+    <item><title>Visitor π.e6.d8.*** — electron</title><guid>visitor-π.e6.d8.06.2c-1795918038</guid><pubDate>Sun, 29 Nov 2026 02:07:18 +0000</pubDate></item>
+    <item><title>Visitor π.80.2a.*** — electron</title><guid>visitor-π.80.2a.30.d8-1795918040</guid><pubDate>Sun, 29 Nov 2026 02:07:20 +0000</pubDate></item>
+    <item><title>Visitor π.81.dd.*** — electron</title><guid>visitor-π.81.dd.9f.43-1795918040</guid><pubDate>Sun, 29 Nov 2026 02:07:20 +0000</pubDate></item>
+    <item><title>Visitor π.db.b8.*** — electron</title><guid>visitor-π.db.b8.2a.19-1795918041</guid><pubDate>Sun, 29 Nov 2026 02:07:21 +0000</pubDate></item>
+    <item><title>Visitor π.3c.f8.*** — electron</title><guid>visitor-π.3c.f8.57.f8-1795918042</guid><pubDate>Sun, 29 Nov 2026 02:07:22 +0000</pubDate></item>
+    <item><title>Visitor π.4b.74.*** — electron</title><guid>visitor-π.4b.74.4f.fa-1795918042</guid><pubDate>Sun, 29 Nov 2026 02:07:22 +0000</pubDate></item>
+    <item><title>Visitor π.29.96.*** — electron</title><guid>visitor-π.29.96.e3.0c-1795918043</guid><pubDate>Sun, 29 Nov 2026 02:07:23 +0000</pubDate></item>
+    <item><title>Visitor π.ea.4c.*** — electron</title><guid>visitor-π.ea.4c.82.72-1795918043</guid><pubDate>Sun, 29 Nov 2026 02:07:23 +0000</pubDate></item>
+    <item><title>Visitor π.7b.86.*** — electron</title><guid>visitor-π.7b.86.14.cb-1795918044</guid><pubDate>Sun, 29 Nov 2026 02:07:24 +0000</pubDate></item>
+    <item><title>Visitor π.fc.32.*** — electron</title><guid>visitor-π.fc.32.a4.9d-1795918044</guid><pubDate>Sun, 29 Nov 2026 02:07:24 +0000</pubDate></item>
   </channel>
 </rss>
