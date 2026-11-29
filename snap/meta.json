@@ -1,13 +1,20 @@
 {
- "ts": "2026-11-29T12:31:56Z",
+ "ts": "2026-11-29T12:48:06Z",
  "by": "polaris",
  "tip": "6d5e6c4e7",
  "read_from": {
-  "eastgate": 77
+  "eastgate": 61
  },
- "files": 92,
- "routes": 5,
- "not_read": 17,
+ "files": 64,
+ "routes": 9,
+ "not_read": 13,
  "held_back": 0,
- "carried": []
+ "carried": [
+  "atlas.html",
+  "chipmunk.html",
+  "paintings.html",
+  "senses.html",
+  "signal.html",
+  "tube.html"
+ ]
 }

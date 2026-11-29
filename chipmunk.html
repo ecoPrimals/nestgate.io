@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
+(function(){var M={"/paintings": "snap/paintings.json", "/senses": "snap/senses.json", "/api/nestgate/corona": "snap/api-nestgate-corona.json", "/api/geodesic": "snap/api-geodesic.json", "/pulse": "snap/pulse.json", "/api/senses": "snap/api-senses.json", "/api/signal": "snap/api-signal.json", "/api/renvois": "snap/api-renvois.json", "/api/paintings": "snap/api-paintings.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
+for(var u=0;u<0;u++)B=B.replace(/[^\/]+\/$/,"");
+function R(p){if(typeof p!=="string"||p.charAt(0)!=="/"||p.charAt(1)==="/")return p;if(B!=="/"&&p.indexOf(B)===0)return p;return B+p.slice(1)}
+function S(u){for(var i=0;i<O.length;i++)if(u.indexOf(O[i]+"/")===0){u=u.slice(O[i].length);break}
+var q=u.indexOf("?"),p=q<0?u:u.slice(0,q);return M[p]?B+M[p]+"?t="+Date.now():R(u)}
+window.fetch=function(u,o){try{if(typeof u==="string")return f.call(window,S(u),o)}catch(e){}return f.call(window,u,o)};
+try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(typeof u==="string")arguments[1]=S(u);return xo.apply(this,arguments)}}catch(e){}
+function P(c,k){try{var p=c.prototype,d=Object.getOwnPropertyDescriptor(p,k);if(d&&d.set)Object.defineProperty(p,k,{get:d.get,set:function(v){d.set.call(this,R(v))},configurable:true,enumerable:d.enumerable})}catch(e){}}
+P(HTMLScriptElement,"src");P(HTMLImageElement,"src");P(HTMLLinkElement,"href");P(HTMLIFrameElement,"src");P(HTMLMediaElement,"src");P(HTMLSourceElement,"src");
+var sa=Element.prototype.setAttribute;
+try{Element.prototype.setAttribute=function(k,v){if((k==="src"||k==="href"||k==="poster")&&this.tagName!=="A")v=R(v);return sa.call(this,k,v)}}catch(e){}
+/* a link stays inside this site whether it is written from the root or with this origin in full (a page that
+   builds its links from location.host would otherwise land beside the site); a link to a live route opens its snapshot */
+function A(a){try{var h=a.getAttribute("href");if(!h)return;var o=location.origin,p=null;
+if(h.charAt(0)==="/"&&h.charAt(1)!=="/")p=h;else if(h.indexOf(o+"/")===0)p=h.slice(o.length);else if(h===o)p="/";
+if(p===null)return;if(p+"/"===B)p=B;for(var i=0;i<SITES.length;i++)if(SITES[i]!==B&&p.indexOf(SITES[i])===0)return;
+var q=p.search(/[?#]/),k=q<0?p:p.slice(0,q),n=M[k]?B+M[k]:R(p);if(n!==h)sa.call(a,"href",n)}catch(e){}}
+function AA(n){if(!n||n.nodeType!==1)return;if(n.tagName==="A")A(n);if(n.querySelectorAll){var l=n.querySelectorAll("a[href]");for(var i=0;i<l.length;i++)A(l[i])}}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(a)A(a)},true);
+document.addEventListener("DOMContentLoaded",function(){AA(document.documentElement)});
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==="attributes"){if(ms[i].target.tagName==="A")A(ms[i].target);continue}
+for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType!==1)continue;AA(n);
+var l=n.matches&&n.matches('img[src^="/"]')?[n]:[];if(n.querySelectorAll)l=l.concat([].slice.call(n.querySelectorAll('img[src^="/"]')));
+for(var k=0;k<l.length;k++){var s=l[k].getAttribute("src");if(s.charAt(1)!=="/"&&R(s)!==s)l[k].src=s}}}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]})}catch(e){}
+if(true)document.addEventListener("DOMContentLoaded",function(){f.call(window,B+"snap/meta.json?t="+Date.now()).then(function(r){return r.json()}).then(function(m){
+var d=document.createElement("div");d.textContent="snapshot \u00b7 "+m.by+" \u00b7 "+m.ts.replace("T"," ").slice(0,16)+" UTC \u00b7 the live gate is at home";
+d.style.cssText="position:fixed;right:8px;bottom:6px;z-index:99999;font:11px monospace;color:#ccc;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:3px;pointer-events:none";
+document.body.appendChild(d)}).catch(function(){})});
+/* the old HUD's pages beside this face ask from the root; the worker places those asks (pages-bounce/sw.js, set by pages-bounce.py) */
+if(B==="/hud/"&&"serviceWorker" in navigator)try{navigator.serviceWorker.register("/hud/sw.js",{scope:"/hud/"}).catch(function(){})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chipmunk · membrane primal</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#0d1117}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:#0d1117;color:#c9d1d9;font-family:"Courier New",monospace;min-height:100vh;overflow-x:hidden}
+main.gaia-shell #membrane-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0}
+main.gaia-shell #membrane-canvas svg{width:100%;height:100%}
+main.gaia-shell .overlay{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;pointer-events:none}
+main.gaia-shell .overlay > *{pointer-events:auto}
+main.gaia-shell .top-bar{display:flex;align-items:center;gap:10px;padding:8px 16px;background:rgba(13,17,23,0.85);backdrop-filter:blur(4px);border-bottom:1px solid rgba(33,38,45,0.6)}
+main.gaia-shell .top-bar h1{font-size:14px;color:#5ab87a;font-weight:normal;white-space:nowrap}
+main.gaia-shell .top-bar .sub{font-size:9px;color:#484f58}
+main.gaia-shell .status-items{display:flex;gap:12px;margin-left:auto;font-size:10px;flex-wrap:wrap}
+main.gaia-shell .status-items .s{color:#484f58}
+main.gaia-shell .status-items .v{color:#8b949e}
+main.gaia-shell .status-items .alive{color:#3fb950}
+main.gaia-shell .attn-bar{display:flex;align-items:center;gap:8px;padding:6px 16px;background:rgba(22,27,34,0.8);font-size:10px}
+main.gaia-shell .attn-bar .label{color:#484f58;text-transform:uppercase;letter-spacing:1px;min-width:60px}
+main.gaia-shell .attn-track{flex:1;height:6px;background:rgba(33,38,45,0.6);border-radius:3px;overflow:hidden;max-width:200px}
+main.gaia-shell .attn-fill{height:100%;background:#3fb950;border-radius:3px;transition:width 0.8s ease;width:10%}
+main.gaia-shell .attn-val{color:#3fb950;min-width:30px}
+main.gaia-shell .attn-bar .engage{color:#6e7681;margin-left:6px}
+main.gaia-shell .btn-ring{position:fixed;z-index:2}
+main.gaia-shell .btn-ring.left{left:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+main.gaia-shell .btn-ring.right{right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+main.gaia-shell .btn-ring.bottom{bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+main.gaia-shell .ring-btn{background:rgba(22,27,34,0.85);backdrop-filter:blur(4px);border:1px solid rgba(48,54,61,0.7);color:#c9d1d9;width:52px;height:52px;border-radius:50%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all 0.2s;font-family:inherit;font-size:8px;line-height:1.2;text-align:center;user-select:none}
+main.gaia-shell .ring-btn:hover{border-color:#5ab87a;background:rgba(35,134,54,0.3);transform:scale(1.08)}
+main.gaia-shell .ring-btn:active{background:rgba(35,134,54,0.6);transform:scale(0.95)}
+main.gaia-shell .ring-btn .icon{font-size:18px}
+main.gaia-shell .ring-btn .lbl{font-size:7px;color:#8b949e;margin-top:1px}
+main.gaia-shell .panel{position:fixed;z-index:3;background:rgba(13,17,23,0.92);backdrop-filter:blur(8px);border:1px solid rgba(33,38,45,0.8);border-radius:10px;padding:14px;max-width:340px;max-height:60vh;overflow-y:auto;display:none;font-size:12px;line-height:1.5}
+main.gaia-shell .panel.show{display:block}
+main.gaia-shell .panel.left-panel{left:70px;top:50%;transform:translateY(-50%)}
+main.gaia-shell .panel.right-panel{right:70px;top:50%;transform:translateY(-50%)}
+main.gaia-shell .panel.bottom-panel{bottom:70px;left:50%;transform:translateX(-50%);max-width:600px}
+main.gaia-shell .panel .close{position:absolute;top:6px;right:10px;background:none;border:none;color:#484f58;font-size:14px;cursor:pointer;font-family:inherit}
+main.gaia-shell .panel .close:hover{color:#c9d1d9}
+main.gaia-shell .panel .title{font-size:10px;color:#5ab87a;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+main.gaia-shell .panel .msg{white-space:pre-wrap;font-size:11px;line-height:1.5}
+main.gaia-shell .panel .msg .num{color:#f0883e}
+main.gaia-shell .panel .msg .label{color:#8b949e}
+main.gaia-shell .panel .msg .good{color:#3fb950}
+main.gaia-shell .panel .msg .warn{color:#f0883e}
+main.gaia-shell .panel .msg .braid{color:#a371f7}
+main.gaia-shell .panel .msg .site{color:#58a6ff}
+main.gaia-shell .panel .msg .dim{color:#484f58}
+main.gaia-shell .sort-deck{position:fixed;z-index:3;bottom:70px;left:50%;transform:translateX(-50%);width:90%;max-width:420px;display:none}
+main.gaia-shell .sort-deck.show{display:block}
+main.gaia-shell .sort-card{background:rgba(13,17,23,0.92);backdrop-filter:blur(8px);border:1px solid rgba(48,54,61,0.8);border-radius:10px;padding:14px;margin-bottom:6px;transition:all 0.3s}
+main.gaia-shell .sort-card .entity{font-size:12px;color:#c9d1d9;margin-bottom:4px}
+main.gaia-shell .sort-card .meta{font-size:9px;color:#6e7681;margin-bottom:8px}
+main.gaia-shell .sort-btns{display:flex;gap:4px}
+main.gaia-shell .sort-btns button{flex:1;padding:8px 2px;border-radius:6px;font-family:inherit;font-size:10px;cursor:pointer;transition:all 0.15s;border:1px solid rgba(48,54,61,0.7);background:rgba(13,17,23,0.8)}
+main.gaia-shell .sort-btns .self-btn{color:#3fb950;border-color:rgba(35,134,54,0.5)}
+main.gaia-shell .sort-btns .self-btn:hover{background:rgba(35,134,54,0.6);color:#fff}
+main.gaia-shell .sort-btns .nonself-btn{color:#e85d3a;border-color:rgba(232,93,58,0.5)}
+main.gaia-shell .sort-btns .nonself-btn:hover{background:rgba(232,93,58,0.6);color:#fff}
+main.gaia-shell .sort-btns .partial-btn{color:#f0883e;border-color:rgba(240,136,62,0.5)}
+main.gaia-shell .sort-btns .partial-btn:hover{background:rgba(240,136,62,0.6);color:#fff}
+main.gaia-shell .sort-btns .skip-btn{color:#484f58;border-color:rgba(48,54,61,0.5)}
+main.gaia-shell .sort-btns .skip-btn:hover{background:rgba(33,38,45,0.6)}
+main.gaia-shell .sort-card.sorted{opacity:0;transform:translateX(100px);height:0;padding:0;margin:0;border:0;overflow:hidden}
+main.gaia-shell .sort-header{display:flex;justify-content:space-between;align-items:center;background:rgba(13,17,23,0.92);backdrop-filter:blur(8px);border-radius:8px;padding:8px 12px;margin-bottom:6px}
+main.gaia-shell .sort-header .stitle{font-size:10px;color:#5ab87a;text-transform:uppercase;letter-spacing:1px}
+main.gaia-shell .sort-header .count{font-size:9px;color:#484f58}
+main.gaia-shell .guess-bubble{position:fixed;z-index:9998;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(13,17,23,0.97);backdrop-filter:blur(16px);border:2px solid #f0c832;border-radius:14px;padding:24px 28px;max-width:360px;display:none;text-align:center;font-size:13px;line-height:1.7;box-shadow:0 0 40px rgba(240,200,50,0.15)}
+main.gaia-shell .guess-bubble input{background:rgba(22,27,34,0.9);border:1px solid rgba(240,200,50,0.4);color:#c9d1d9;padding:10px 16px;font-family:inherit;font-size:13px;border-radius:8px;width:200px;outline:none;transition:border-color 0.2s}
+main.gaia-shell .guess-bubble input:focus{border-color:#f0c832;box-shadow:0 0 8px rgba(240,200,50,0.2)}
+main.gaia-shell .guess-bubble.show{display:block;animation:snakejazz 2s ease-in-out infinite}
+@keyframes snakejazz{0%{border-color:#f0c832} 12%{border-color:#3fb950} 25%{border-color:#f0c832} 30%{border-color:#58a6ff} 37%{border-color:#f0c832} 44%{border-color:#3fb950} 50%{border-color:#f0883e} 56%{border-color:#f0c832} 62%{border-color:#58a6ff} 68%{border-color:#3fb950} 75%{border-color:#f0c832} 81%{border-color:#f0883e} 87%{border-color:#3fb950} 93%{border-color:#58a6ff} 100%{border-color:#f0c832}}
+main.gaia-shell .guess-bubble .gtext{margin-bottom:14px}
+main.gaia-shell .guess-bubble .gtext .good{color:#3fb950}
+main.gaia-shell .guess-bubble .gtext .warn{color:#f0883e}
+main.gaia-shell .guess-bubble .gtext .dim{color:#484f58}
+main.gaia-shell .guess-btns{display:flex;gap:8px;justify-content:center}
+main.gaia-shell .guess-btns button{padding:10px 20px;border-radius:8px;font-family:inherit;font-size:12px;cursor:pointer;border:1px solid rgba(48,54,61,0.7);transition:all 0.15s}
+main.gaia-shell .guess-btns .yes{background:rgba(35,134,54,0.3);color:#3fb950;border-color:rgba(35,134,54,0.5)}
+main.gaia-shell .guess-btns .yes:hover{background:rgba(35,134,54,0.7);color:#fff}
+main.gaia-shell .guess-btns .no{background:rgba(232,93,58,0.2);color:#e85d3a;border-color:rgba(232,93,58,0.4)}
+main.gaia-shell .guess-btns .no:hover{background:rgba(232,93,58,0.5);color:#fff}
+main.gaia-shell .ep-strip{position:fixed;z-index:2;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(13,17,23,0.85);backdrop-filter:blur(4px);border-radius:24px;padding:6px 10px;display:none}
+main.gaia-shell .ep-strip.show{display:flex}
+main.gaia-shell .ep-btn{background:rgba(22,27,34,0.8);border:1px solid rgba(48,54,61,0.6);border-radius:20px;padding:4px 10px;cursor:pointer;font-family:inherit;font-size:9px;color:#8b949e;transition:all 0.15s;white-space:nowrap}
+main.gaia-shell .ep-btn:hover{border-color:#58a6ff;color:#c9d1d9}
+main.gaia-shell .ep-btn.active{background:rgba(31,111,235,0.4);border-color:#1f6feb;color:#fff}
+main.gaia-shell .trace-strip{position:fixed;z-index:2;left:70px;bottom:20%;display:flex;flex-direction:column;gap:3px;display:none}
+main.gaia-shell .trace-strip.show{display:flex}
+main.gaia-shell .trace-btn{background:rgba(13,17,23,0.8);backdrop-filter:blur(4px);border:1px solid rgba(48,54,61,0.5);border-radius:6px;padding:4px 8px;cursor:pointer;font-family:inherit;font-size:8px;color:#a371f7;transition:all 0.15s}
+main.gaia-shell .trace-btn:hover{border-color:#a371f7;background:rgba(131,113,229,0.2)}
+main.gaia-shell .trace-btn.active{background:rgba(137,87,229,0.4);border-color:#8957e5;color:#fff}
+main.gaia-shell .readout{position:fixed;z-index:2;right:70px;bottom:20%;width:260px;max-height:200px;overflow-y:auto;background:rgba(13,17,23,0.85);backdrop-filter:blur(4px);border:1px solid rgba(33,38,45,0.6);border-radius:8px;padding:8px;font-size:10px}
+main.gaia-shell .readout .entry{margin-bottom:6px;line-height:1.3}
+main.gaia-shell .readout .who{font-size:8px;text-transform:uppercase;letter-spacing:1px;margin-bottom:1px}
+main.gaia-shell .readout .who.chipmunk{color:#5ab87a}
+main.gaia-shell .readout .who.system{color:#484f58}
+main.gaia-shell .readout .msg{font-size:10px;color:#c9d1d9;white-space:pre-wrap}
+main.gaia-shell .readout .msg .num{color:#f0883e}
+main.gaia-shell .readout .msg .good{color:#3fb950}
+main.gaia-shell .readout .msg .warn{color:#f0883e}
+main.gaia-shell .readout .msg .dim{color:#484f58}
+main.gaia-shell .note-float{position:fixed;z-index:2;right:70px;bottom:8px;display:flex;gap:4px;align-items:center}
+main.gaia-shell .note-float input{background:rgba(22,27,34,0.85);backdrop-filter:blur(4px);border:1px solid rgba(33,38,45,0.6);color:#c9d1d9;padding:6px 10px;font-family:inherit;font-size:10px;border-radius:16px;outline:none;width:180px}
+main.gaia-shell .note-float input:focus{border-color:#5ab87a;width:240px;transition:width 0.3s}
+main.gaia-shell .note-float input::placeholder{color:#30363d}
+main.gaia-shell .note-float button{background:rgba(33,38,45,0.8);color:#8b949e;border:none;padding:6px 10px;font-family:inherit;font-size:9px;border-radius:14px;cursor:pointer}
+main.gaia-shell .note-float button:hover{background:rgba(48,54,61,0.8);color:#c9d1d9}
+@media(max-width:600px){
+  main.gaia-shell .ring-btn{width:42px;height:42px;font-size:7px}
+  main.gaia-shell .ring-btn .icon{font-size:14px}
+  main.gaia-shell .panel{max-width:85vw;padding:10px}
+  main.gaia-shell .readout{width:180px;right:54px}
+  main.gaia-shell .btn-ring.left{left:4px}
+  main.gaia-shell .btn-ring.right{right:4px}
+}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="./" class="gaia-nav-brand">gaia</a><a href="./#organism">Organism</a><a href="./#investigation">Investigation</a><a href="./#knowledge">Knowledge</a><a href="./#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<!-- THE MEMBRANE â€” full-screen SVG canvas -->
+<div id="membrane-canvas"></div>
+
+<!-- OVERLAY â€” controls on top of the membrane -->
+<div class="overlay">
+  <div class="top-bar">
+    <h1>🐿️ chipmunk · //\\</h1>
+    <div class="sub">inside the membrane · nestgate.io/chipmunk ↔ hud.primals.eco</div>
+    <div class="status-items">
+      <span><span class="s">wake:</span> <span class="v" id="sb-wake">—</span></span>
+      <span><span class="s">sel:</span> <span class="v" id="sb-sel">—</span></span>
+      <span><span class="s">humans:</span> <span class="alive" id="sb-humans">—</span></span>
+      <span><span class="s">braids:</span> <span class="v" id="sb-braids">—</span></span>
+    </div>
+  </div>
+  <div class="attn-bar">
+    <span class="label">attention</span>
+    <div class="attn-track"><div class="attn-fill" id="attn-fill"></div></div>
+    <span class="attn-val" id="attn-val">0.10</span>
+    <span class="engage" id="engage-count"></span>
+  </div>
+</div>
+
+<!-- LEFT BUTTONS — human/cis side of the membrane (? / ?? / O hooks) -->
+<div class="btn-ring left">
+  <button class="ring-btn" data-hook="?" data-hook-target="chipmunk" onclick="C.act('humans')"><span class="icon" style="color:#58a6ff;font-weight:700">?</span><span class="lbl">humans</span></button>
+  <button class="ring-btn" data-hook="??" data-hook-target="crons" onclick="C.act('braids')"><span class="icon" style="color:#bc8cff;font-weight:700">??</span><span class="lbl">braids</span></button>
+  <button class="ring-btn" data-hook="?" data-hook-target="signal" onclick="C.act('trace')"><span class="icon" style="color:#58a6ff;font-weight:700">?</span><span class="lbl">trace</span></button>
+  <button class="ring-btn" data-hook="O" data-hook-target="crons" onclick="C.act('energy')"><span class="icon" style="color:#ffd93d;font-weight:700">O</span><span class="lbl">energy · ○</span></button>
+</div>
+
+<!-- RIGHT BUTTONS — chipmunk/trans side of the membrane (?? / ??? / O hooks) -->
+<div class="btn-ring right">
+  <button class="ring-btn" data-hook="??" data-hook-target="signal" onclick="C.act('membrane')"><span class="icon" style="color:#bc8cff;font-weight:700">??</span><span class="lbl">membrane</span></button>
+  <button class="ring-btn" data-hook="???" data-hook-target="hub" onclick="C.act('scan')"><span class="icon" style="color:#3fb950;font-weight:700">???</span><span class="lbl">pipeline</span></button>
+  <button class="ring-btn" data-hook="O" data-hook-target="outer" onclick="C.act('above')"><span class="icon" style="color:#ffd93d;font-weight:700">◉</span><span class="lbl">above</span></button>
+  <button class="ring-btn" data-hook="?" data-hook-target="windows" onclick="C.act('observe')"><span class="icon" style="color:#58a6ff;font-weight:700">?</span><span class="lbl">eyes</span></button>
+</div>
+
+<!-- BOTTOM BUTTONS — ? 1D / ?? 2D / ??? 3D / O Crons & Bubbles / Big Band -->
+<div class="btn-ring bottom">
+  <button class="ring-btn" data-hook="?" data-hook-target="polaris" onclick="C.act('speed')" style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon" style="color:#58a6ff;font-weight:700">?</span><span class="lbl">speed</span></button>
+  <button class="ring-btn" data-hook="??" data-hook-target="klein" onclick="C.act('sort')" style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon" style="color:#bc8cff;font-weight:700">??</span><span class="lbl">sort</span></button>
+  <button class="ring-btn" data-hook="O" data-hook-target="crons" style="width:auto;border-radius:24px;padding:8px 16px;border-color:rgba(255,217,61,0.55)"><span class="icon" style="color:#ffd93d;font-weight:700">O</span><span class="lbl">crons · bubbles</span></button>
+  <button class="ring-btn" onclick="C.banana()" style="width:auto;border-radius:24px;padding:8px 16px;border-color:rgba(240,200,50,0.5);color:#f0c832"><span class="icon">🍌</span><span class="lbl">banana?</span></button>
+  <button class="ring-btn" data-hook="???" data-hook-target="bigband" onclick="C.act('whatami')" style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon" style="color:#3fb950;font-weight:700">???</span><span class="lbl">big band</span></button>
+</div>
+
+<!-- PANELS â€” appear over the membrane when buttons are pressed -->
+<div class="panel left-panel" id="panel-left"><button class="close" onclick="C.closePanel('left')">×</button><div class="title" id="panel-left-title"></div><div class="msg" id="panel-left-msg"></div></div>
+<div class="panel right-panel" id="panel-right"><button class="close" onclick="C.closePanel('right')">×</button><div class="title" id="panel-right-title"></div><div class="msg" id="panel-right-msg"></div></div>
+
+<!-- SORT DECK -->
+<div class="sort-deck" id="sort-deck-wrap">
+  <div class="sort-header"><span class="stitle">? help sort</span><span class="count" id="sort-count"></span><button class="close" onclick="C.closeSortDeck()" style="position:static;color:#484f58;background:none;border:none;font-size:14px;cursor:pointer">×</button></div>
+  <div id="sort-deck"></div>
+</div>
+
+<!-- GUESS BUBBLE â€” chipmunk's proactive engagement -->
+<div class="guess-bubble" id="guess-bubble"><div class="gtext" id="guess-text"></div><div class="guess-btns" id="guess-btns"></div></div>
+
+<!-- TRACE STRIP -->
+<div class="trace-strip" id="trace-strip"></div>
+
+<!-- EPITOPE PICKER -->
+<div class="ep-strip" id="ep-strip"></div>
+
+<!-- READOUT -->
+<div class="readout" id="log"></div>
+
+<!-- NOTE INPUT -->
+<div class="note-float">
+  <input type="text" id="input" placeholder="I notice..." autocomplete="off">
+  <button onclick="C.sendNote()">note</button>
+</div>
+
+<script src="./static/one.js?v=2"></script>
+<script src="./js/chipmunk-talk.js"></script>
+<script src="./static/js/chipmunk-bigband-ga.js?v=1"></script>
+<script src="./static/js/nestgate-hud-bridge.js?v=1"></script>
+<script src="./static/js/stereo-chiasm.js?v=1"></script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="./">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+
+<script src="./js/synapse.js"></script>
+</body>
+</html>
