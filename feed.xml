@@ -4,8 +4,8 @@
     <title>Aperture Science Enrichment Center — Gaia Announcer System</title>
     <link>http://nestgate.io</link>
     <atom:link href="http://nestgate.io/rss" rel="self" type="application/rss+xml" />
-    <description>Spine 24. 363 test subjects. 123428.53 BPM. The cake is real. lub-DUB.</description>
-    <lastBuildDate>Sun, 29 Nov 2026 00:43:53 +0000</lastBuildDate>
+    <description>Spine 24. 763 test subjects. 68258.62 BPM. The cake is real. lub-DUB.</description>
+    <lastBuildDate>Sun, 29 Nov 2026 01:01:12 +0000</lastBuildDate>
     <ttl>60</ttl><generator>GLaDOS (gaia_gate.pi)</generator>
     <item><title>[0] Genesis</title><link>http://nestgate.io/zk#0</link><guid>spine-0-d0cc96beb8b87d7d</guid></item>
     <item><title>[1] DataAnchor</title><link>http://nestgate.io/zk#1</link><guid>spine-1-0b77c148bc3af112</guid></item>
@@ -32,15 +32,15 @@
     <item><title>[22] DeskInsideHer</title><link>http://nestgate.io/zk#22</link><guid>spine-22-2338af962bb0ea45</guid></item>
     <item><title>[23] CrossAxial</title><link>http://nestgate.io/zk#23</link><guid>spine-23-b1ff3c1b5911407c</guid></item>
     <item><title>[24] AutonomicInjection</title><link>http://nestgate.io/zk#24</link><guid>spine-24-bf9ab35697f3b69f</guid></item>
-    <item><title>Visitor π.24.a5.*** — proton</title><guid>visitor-π.24.a5.b9.6f-1795913016</guid><pubDate>Sun, 29 Nov 2026 00:43:36 +0000</pubDate></item>
-    <item><title>Visitor π.c1.5f.*** — proton</title><guid>visitor-π.c1.5f.e7.2d-1795913018</guid><pubDate>Sun, 29 Nov 2026 00:43:38 +0000</pubDate></item>
-    <item><title>Visitor π.6e.00.*** — neutron</title><guid>visitor-π.6e.00.92.79-1795913021</guid><pubDate>Sun, 29 Nov 2026 00:43:41 +0000</pubDate></item>
-    <item><title>Visitor π.38.43.*** — proton</title><guid>visitor-π.38.43.41.ae-1795913022</guid><pubDate>Sun, 29 Nov 2026 00:43:42 +0000</pubDate></item>
-    <item><title>Visitor π.72.00.*** — neutron</title><guid>visitor-π.72.00.48.b4-1795913022</guid><pubDate>Sun, 29 Nov 2026 00:43:42 +0000</pubDate></item>
-    <item><title>Visitor π.63.99.*** — proton</title><guid>visitor-π.63.99.1d.9b-1795913024</guid><pubDate>Sun, 29 Nov 2026 00:43:44 +0000</pubDate></item>
-    <item><title>Visitor π.41.1b.*** — proton</title><guid>visitor-π.41.1b.90.94-1795913025</guid><pubDate>Sun, 29 Nov 2026 00:43:45 +0000</pubDate></item>
-    <item><title>Visitor π.00.f6.*** — neutron</title><guid>visitor-π.00.f6.b6.83-1795913028</guid><pubDate>Sun, 29 Nov 2026 00:43:48 +0000</pubDate></item>
-    <item><title>Visitor π.3c.f8.*** — proton</title><guid>visitor-π.3c.f8.d7.1b-1795913030</guid><pubDate>Sun, 29 Nov 2026 00:43:50 +0000</pubDate></item>
-    <item><title>Visitor π.8b.93.*** — proton</title><guid>visitor-π.8b.93.ae.3a-1795913030</guid><pubDate>Sun, 29 Nov 2026 00:43:50 +0000</pubDate></item>
+    <item><title>Visitor π.0f.ca.*** — electron</title><guid>visitor-π.0f.ca.4e.03-1795913966</guid><pubDate>Sun, 29 Nov 2026 00:59:26 +0000</pubDate></item>
+    <item><title>Visitor π.a0.4b.*** — electron</title><guid>visitor-π.a0.4b.78.69-1795913969</guid><pubDate>Sun, 29 Nov 2026 00:59:29 +0000</pubDate></item>
+    <item><title>Visitor π.8e.63.*** — electron</title><guid>visitor-π.8e.63.73.82-1795913969</guid><pubDate>Sun, 29 Nov 2026 00:59:29 +0000</pubDate></item>
+    <item><title>Visitor π.b0.7e.*** — electron</title><guid>visitor-π.b0.7e.02.20-1795913975</guid><pubDate>Sun, 29 Nov 2026 00:59:35 +0000</pubDate></item>
+    <item><title>Visitor π.29.eb.*** — electron</title><guid>visitor-π.29.eb.f1.7b-1795913983</guid><pubDate>Sun, 29 Nov 2026 00:59:43 +0000</pubDate></item>
+    <item><title>Visitor π.4d.d3.*** — electron</title><guid>visitor-π.4d.d3.60.a7-1795913987</guid><pubDate>Sun, 29 Nov 2026 00:59:47 +0000</pubDate></item>
+    <item><title>Visitor π.a3.4d.*** — electron</title><guid>visitor-π.a3.4d.f5.a9-1795914023</guid><pubDate>Sun, 29 Nov 2026 01:00:23 +0000</pubDate></item>
+    <item><title>Visitor π.f6.40.*** — electron</title><guid>visitor-π.f6.40.3b.c8-1795914047</guid><pubDate>Sun, 29 Nov 2026 01:00:47 +0000</pubDate></item>
+    <item><title>Visitor π.f1.46.*** — electron</title><guid>visitor-π.f1.46.09.ec-1795914048</guid><pubDate>Sun, 29 Nov 2026 01:00:48 +0000</pubDate></item>
+    <item><title>Visitor π.e1.9b.*** — electron</title><guid>visitor-π.e1.9b.a4.72-1795914049</guid><pubDate>Sun, 29 Nov 2026 01:00:49 +0000</pubDate></item>
   </channel>
 </rss>
