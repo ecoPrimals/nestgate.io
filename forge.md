@@ -1,7 +1,7 @@
 # FORGE
 
-**Unpainted home:** [https://ecoprimals.github.io/nestgate.io/forge/](https://ecoprimals.github.io/nestgate.io/forge/)
+**Home:** [https://ecoprimals.github.io/nestgate.io/forge/](https://ecoprimals.github.io/nestgate.io/forge/)
 
-`nestgate.io/forge` is the Gaia/Cloudflare paint (corona HUD). This Pages path is the taxonomy.
+One origin: `ecoPrimals/nestgate.io`. The Pages face serves it. `nestgate.io` hostname is a visit that paints the corona — not a second home. Law: wateringHole `SINGLE_HOME.md`.
 
-Full canon in wateringHole: REPO_FAMILY_TREE, FORGE_MIRRORS, PRIMAL_SPRING_GARDEN_TAXONOMY, CODE_INVENTORY.
+Canon: REPO_FAMILY_TREE, FORGE_MIRRORS, PRIMAL_SPRING_GARDEN_TAXONOMY, CODE_INVENTORY.
