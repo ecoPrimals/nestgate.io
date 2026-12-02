@@ -37,7 +37,8 @@
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="grx-mini-btn ${st.klein ? 'on' : ''}" data-ng-klein="1">?? Klein Flip (${st.klein ? 'TRANS' : 'CIS'})</button>
             <button class="grx-mini-btn" data-ng-art="1">🎨 Cycle 4th-Seat Planet</button>
-            <a href="/chipmunk" class="grx-mini-btn on">? Chipmunk OTP ↗</a>
+            <a href="./chipmunk.html" class="grx-mini-btn on">🐿️ Chipmunk live ↗</a>
+            <a href="./mcp.html" class="grx-mini-btn on">MCP ↗</a>
           </div>
         </h3>
         <div class="sn-kv" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">

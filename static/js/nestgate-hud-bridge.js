@@ -14,7 +14,8 @@
     '/static/js/redox/ectoderm-lightbox.js?v=6',
     '/static/js/redox/ectoderm-skin.js?v=6',
     '/static/js/redox/vantage-prism.js?v=6',
-    '/static/js/redox/tube-board.js?v=6'
+    '/static/js/redox/tube-board.js?v=6',
+    '/static/js/redox/squirrel-wake.js?v=1'
   ];
 
   function loadSeq(idx, done) {
