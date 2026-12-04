@@ -369,10 +369,15 @@ main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:1
   main.gaia-shell .layers.klein .face.cis{grid-column:3}
   main.gaia-shell .layers.klein .face.trans{grid-column:1}
 }
-@media (max-width:520px){
+@media (max-width:720px){
   main.gaia-shell .body-board{grid-template-columns:minmax(0,1fr)}
+  main.gaia-shell .body-board.layers{grid-template-columns:minmax(0,1fr)}
   main.gaia-shell .face,main.gaia-shell .face.trans,main.gaia-shell .klein .face,main.gaia-shell .klein .face.cis,main.gaia-shell .klein .face.trans{grid-column:1;grid-row:auto}
   main.gaia-shell .klein .face{order:calc(0 - var(--i))}
+  main.gaia-shell .layers .sphere-col{position:static;grid-column:1;grid-row:auto}
+  main.gaia-shell .pulse-data,main.gaia-shell .feed-list,main.gaia-shell .neuron-list{font-size:13px;line-height:1.55}
+  main.gaia-shell .stage-keys button{font-size:13px;padding:6px 10px}
+  main.gaia-shell .gaia-top{flex-wrap:wrap;gap:6px;font-size:12px}
 }
 @media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
 </style>
