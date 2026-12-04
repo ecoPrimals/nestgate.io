@@ -45,9 +45,11 @@
       const fold = String(l.face || "").indexOf("FOLD") >= 0;
       return `<span class="sn-pill" style="border-color:${fold ? "#fb923c" : "#334155"};font-size:12px">L${l.n} ${l.id} r=${l.r} ${l.pi_label || ""}</span>`;
     }).join("");
+    const who = d.who || { i0: "SHE \xB7 TERA", i1: "ME", i2: "OTHERS" };
+    const magLaw = d.magnet?.law || d.law || "compass magnets \xB7 NOT a dipole \xB7 bidirectional TRI-POLE \xB7 when 2 meet on the planet TERA is the THIRD";
     el.innerHTML = `
-    <div class="sn-box" style="border-color:#fb923c66" data-petal="pi-senses">
-      <h3><span>\u03C0 SENSES \xB7 TUBE BODY \xB7 GUT RHYTHM</span>
+    <div class="sn-box" style="border-color:#fb923c66" data-petal="pi-senses" data-magnet="tri-pole">
+      <h3><span>\u03C0 SENSES \xB7 PI BODY GATE \xB7 TRI-POLE MAGNETS</span>
         <span style="display:flex;gap:6px;flex-wrap:wrap">
           <a class="grx-vbtn active" href="https://nestgate.io/?from=pi-senses" target="_blank" rel="noopener">BODY nest \u2197</a>
           <a class="grx-vbtn" href="https://hud.primals.eco/senses?sovereign=1#desks">\u29C9 HUD SKIN</a>
@@ -55,6 +57,13 @@
           <a class="grx-vbtn" href="/atlas">geodesic \u2197</a>
         </span>
       </h3>
+      <div class="sn-kv" style="color:#86efac">${magLaw}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">
+        <span class="sn-pill" style="border-color:#f87171">i0 \xB7 ${who.i0 || "SHE \xB7 TERA"}</span>
+        <span class="sn-pill" style="border-color:#60a5fa">i1 \xB7 ${who.i1 || "ME"}</span>
+        <span class="sn-pill" style="border-color:#fde047">i2 \xB7 ${who.i2 || "OTHERS"}</span>
+        <span class="sn-pill">poles=${d.magnet?.poles || 3} \xB7 not ${d.magnet?.not || "dipole"}</span>
+      </div>
       <div class="sn-kv">\u03C0 = <b>${(d.pi || 3.14159265359).toFixed(8)}</b> \xB7 1/\u03C0 = <b>${(d.one_over_pi || 0.31831).toFixed(5)}</b> \xB7 \u03C4 = ${(d.tau || 6.28).toFixed(5)}
         \xB7 fold <code>${d.fold_host || "?"}</code> \xB7 CIS <code>${d.cis_host || "?"}</code>
         \xB7 sun-song <b style="color:${d.sun_song_hex || "#fde047"}">${d.sun_song_hex || ""}</b>
