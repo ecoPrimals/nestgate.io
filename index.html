@@ -378,6 +378,28 @@ main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:1
 </style>
 </head>
 <body>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search || '');
+    var from = q.get('from') || '';
+    var up = q.get('up') || '';
+    if (from.indexOf('hud') < 0 && !up && window.top === window) return;
+    var href = up || 'https://hud.primals.eco/senses?sovereign=1&up=1#desks';
+    var bar = document.createElement('div');
+    bar.id = 'ng-pull-up';
+    bar.style.cssText = 'position:sticky;top:0;z-index:9999;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 12px;background:#0b1220ee;border-bottom:1px solid #7dd3fc66;font:12px/1.3 ui-monospace,monospace;color:#cbd5e1';
+    bar.innerHTML = '<span style="color:#94a3b8">INNER nestgate</span>' +
+      '<a href="' + href + '" style="border:1px solid #7dd3fc;color:#7dd3fc;border-radius:999px;padding:4px 12px;text-decoration:none">↑ PULL UP · HUD sovereign</a>' +
+      '<a href="https://hud.primals.eco/static/dual-ide.htm?klein=up&at=home&sovereign=1" style="border:1px solid #fde047;color:#fde047;border-radius:999px;padding:4px 12px;text-decoration:none">↑ dual-ide</a>' +
+      '<span style="color:#fde68a">o.69.0.96.O</span>';
+    document.addEventListener('DOMContentLoaded', function () {
+      document.body.insertBefore(bar, document.body.firstChild);
+    });
+    if (document.body) document.body.insertBefore(bar, document.body.firstChild);
+  } catch (_) {}
+})();
+</script>
 <nav class="gaia-nav"><div class="gaia-nav-inner"><a href="./" class="gaia-nav-brand">gaia</a><a href="./#organism">Organism</a><a href="./#investigation">Investigation</a><a href="./#knowledge">Knowledge</a><a href="./#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
 <main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
 <div class="body-face">
@@ -387,7 +409,7 @@ main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:1
       <div class="heartbeat"></div>
       <span>nestgate.io</span>
       <span class="prism">//\\</span>
-      <span style="color:#576574">Klein face — cis=trans — inside=outside</span>
+      <span style="color:#576574">Klein face — cis=trans — inside=outside · INNER of OUTER Trefoil</span>
     </div>
     <div class="stats" id="stats">loading...</div>
   </div>
