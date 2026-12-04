@@ -1,14 +1,14 @@
 {
- "ts": "2026-12-04T18:09:39Z",
+ "ts": "2026-12-04T20:37:03Z",
  "by": "polaris",
  "tip": "19b1d701c",
  "read_from": {
-  "eastgate": 73,
-  "polaris": 9
+  "eastgate": 76,
+  "polaris": 6
  },
  "files": 85,
  "routes": 0,
- "not_read": 28,
+ "not_read": 29,
  "held_back": 0,
  "carried": []
 }

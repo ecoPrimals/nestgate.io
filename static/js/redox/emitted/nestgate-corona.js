@@ -49,7 +49,26 @@
     try {
       const r = await fetch(where, { cache: "no-store" });
       if (!r.ok) return Err({ kind: "fetch", where });
-      return Ok(await r.json());
+      const d = await r.json();
+      if (!d.primals_alive) {
+        try {
+          const s = await fetch("/api/senses", { cache: "no-store" });
+          if (s.ok) {
+            const j = await s.json();
+            if (j.primals_alive) d.primals_alive = j.primals_alive;
+          }
+        } catch {
+        }
+        try {
+          const p = await fetch("/api/primals", { cache: "no-store" });
+          if (p.ok) {
+            const j = await p.json();
+            if (j.primals_alive) d.primals_alive = Math.max(d.primals_alive || 0, j.primals_alive);
+          }
+        } catch {
+        }
+      }
+      return Ok(d);
     } catch {
       return Err({ kind: "fetch", where });
     }
@@ -90,12 +109,14 @@
             <h3><span>\u{1F3A8} 4th-Seat Planetary Ectoderm</span><span class="sn-pill">#${st.artIdx + 1}/${PLANET_ART.length}</span></h3>
             <img src="/paintings/${artFile}" alt="${artFile}" style="width:100%;height:190px;object-fit:cover;border-radius:8px;border:1px solid #334155"/>
           </div>
-          <div class="sn-kv" style="margin-top:6px">8 layers \xB7 <code>nestgate.io</code> BODY \xB7 <b>${d.primals_alive ?? 0}/15</b> Rust Primals</div>
+          <div class="sn-kv" style="margin-top:6px">8 layers \xB7 <code>nestgate.io</code> BODY \xB7 <b>${d.primals_alive ?? 0}/15</b> Rust Primals \xB7 <a href="/senses#primals" style="color:#86efac">dogfood roster</a></div>
         </div>
       </div>
     </div>
+    <div id="sn-primals-dogfood" style="margin-top:10px"></div>
     <div id="ng-tube-layers" style="margin-top:10px"></div>`;
     const w2 = window;
+    if (w2.GaiaPrimalsDogfood?.mount) w2.GaiaPrimalsDogfood.mount(document.getElementById("sn-primals-dogfood"));
     if (w2.GaiaTubeBoard) w2.GaiaTubeBoard.renderInto(document.getElementById("ng-tube-layers"));
   }
   async function load() {
