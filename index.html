@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
@@ -1096,5 +1096,29 @@ setInterval(rotatePainting, 20000);
 })();
 </script>
 <!-- HUD-OVERLAY:END -->
+<script data-hud-body-layer-boot>
+(function(){
+  try {
+    var q = new URLSearchParams(location.search);
+    var layer = q.get('layer');
+    var face = q.get('face');
+    if (!layer && !face) return;
+    window.addEventListener('load', function(){
+      setTimeout(function(){
+        if (face === 'trans' || face === 'out') {
+          var k = document.getElementById('key-klein');
+          if (k && !document.documentElement.dataset.klein) k.click();
+        }
+        if (layer) {
+          var spot = document.querySelector('.spot[data-layer="'+layer+'"], .layer[data-layer="'+layer+'"]');
+          if (spot) spot.click();
+          var ly = document.querySelector('.layer[data-layer="'+layer+'"]');
+          if (ly) ly.scrollIntoView({block:'nearest', behavior:'smooth'});
+        }
+      }, 400);
+    });
+  } catch(e) {}
+})();
+</script>
 </body>
 </html>
