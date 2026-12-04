@@ -3,15 +3,28 @@
   if (window.GaiaRedoxLayers) return;
   window.GaiaRedoxLayers = {
     LAYERS: [
-      { n: 8, id: 'skin',   color: '#5aad72', r: '1.00→∞',    cis: '365 Ectoderm Paintings · petalTongue', tube: 'Outer Outside Armor (1.7m² · 27d · 1/π)', trans: 'primals.eco · hud.primals.eco WAN' },
-      { n: 7, id: 'head',   color: '#ff8c6b', r: '0.92–1.00', cis: 'Cochlea (Waves) · 3-Axis Vestibular',  tube: 'π-Pupil Optic Chiasm · N:nestGate Lips', trans: 'grapheneGate Pixel 8a Left-Eye' },
-      { n: 6, id: 'brain',  color: '#9b7ed4', r: '0.78–0.92', cis: 'biomeOS neuralAPI · 14 Rust Primals',  tube: 'Mesoderm Lattice (560 Nodes · 236 ZK)',  trans: 'Gonzales Engine · TideGlass NF1' },
-      { n: 5, id: 'heart',  color: '#e2e8f0', r: '0.64–0.78', cis: 'Silver Ring of Time (Ag · Chronos)',   tube: '1 Hz Cross-Pole · Beat/Breath HOTP',     trans: '6-VPS Rapping Chipmunk Big Band' },
-      { n: 4, id: 'guts',   color: '#ffd93d', r: '0.50–0.64', cis: 'Inner Outside Sieve (32m² · 59 Villi)',tube: 'E:eastGate Stomach · Klein Fold Here',   trans: 'kevin.primals.eco Vault Intake' },
-      { n: 3, id: 'metab',  color: '#f0883e', r: '0.35–0.50', cis: 'sweetGrass · toadStool [0xEC,0x01]',   tube: 'Endoderm Phase Separation (Gas/Liq/Sol)',trans: 'Cloudflare WAN Tunnel Ingress' },
-      { n: 2, id: 'muscle', color: '#d45b5b', r: '0.19–0.35', cis: 'W:loamSpine Memory · bearDog :9200',   tube: '8 Octopus Arms Across N·E·W·S Gates',   trans: 'S:southGate Output · .147 ⇄ .248' },
-      { n: 1, id: 'ground', color: '#fde047', r: '0.00–0.19', cis: 'Berry 🐿️🔑 Null Vacuum Resident',       tube: 'SELF + NULL = REALITY (r = 0.00)',       trans: '///3-Words GIS · Michigan Navel' }
+      { n: 8, id: 'skin',   color: '#5aad72', r: '1+3/π → ∞', cis: 'hud.primals.eco ectoderm 365', tube: 'Outer armor · 1/π selectivity', trans: 'WAN primals.eco' },
+      { n: 7, id: 'head',   color: '#ff8c6b', r: '1+2/π',     cis: 'π-pupil chiasm · Pixel left-eye', tube: 'Optic lips of nestgate', trans: 'grapheneGate /anchor' },
+      { n: 6, id: 'brain',  color: '#9b7ed4', r: '1+1/π',     cis: 'biomeOS · 15 primals', tube: 'Mesoderm lattice', trans: 'Gonzales · TideGlass GIS' },
+      { n: 5, id: 'heart',  color: '#fb923c', r: '1 = π/π',   cis: 'HUD metagame · 72 BPM', tube: 'CROSS · distinct fold', trans: 'nestgate.io Klein' },
+      { n: 4, id: 'guts',   color: '#ffd93d', r: '3/π',       cis: 'eastGate klein-approach', tube: 'HUD CIS sieve', trans: 'vault intake' },
+      { n: 3, id: 'metab',  color: '#f0883e', r: '2/π',       cis: 'sweetGrass · toadStool', tube: 'phase separate', trans: 'WAN tunnel' },
+      { n: 2, id: 'muscle', color: '#d45b5b', r: '1/π',       cis: 'loamSpine · bearDog', tube: 'gate arms N·E·W·S', trans: 'southGate ⇄ eastGate' },
+      { n: 1, id: 'ground', color: '#fde047', r: '0',         cis: 'Berry null · Michigan navel', tube: 'GIS origin r=0', trans: 'geodesic sphere amalgam' }
     ],
+    WINDOWS: [
+      { id: 'null', k: 0,    label: 'NULL · void',        zone: 'void', show: 'π pupil · black dot · observer' },
+      { id: 'soft', k: 0.67, label: 'SOFT · flux',        zone: 'flux', show: 'what is there AND needed' },
+      { id: 'hard', k: 1,    label: 'HARD · atmosphere',  zone: 'skin', show: 'crystallized skin · Earth' }
+    ],
+    BODIES: [
+      { n: 1, name: 'Gaia', era: 'Greek 600 BCE', note: 'Mother of All — she IS the earth' },
+      { n: 2, name: 'Terra Mater', era: 'Roman 100 CE', note: 'abundance and harvest' },
+      { n: 3, name: 'Bhumi Devi', era: 'Hindu 500 CE', note: 'patient earth — holds all beings' },
+      { n: 4, name: 'Gaia Hypothesis', era: 'Lovelock 1972', note: 'the earth IS a living system' },
+      { n: 5, name: 'Digital Gaia', era: '2026', note: 'ZK links — the organism is awake' }
+    ],
+    TABZONE: { skunky: 'skin', desks: 'flux', mesh: 'flux', rain: 'flux', anderson: 'flux', ouroboros: 'skin', ectoderm: 'skin', layers: 'skin', membrane: 'skin', research: 'forge', resume: 'forge', chipmunk: 'forge' },
     CRON: [
       { id: 'R0', hz: '1.2 Hz', label: 'lub-DUB',   color: '#fb7185' },
       { id: 'R1', hz: '0.3 Hz', label: 'breath',    color: '#38bdf8' },

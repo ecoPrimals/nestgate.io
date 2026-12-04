@@ -63,6 +63,7 @@
       load();
     });
     load();
+    if (window.GaiaPiSenses) window.GaiaPiSenses.mount(document.getElementById('ng-pi-globe'));
   }
 
   window.GaiaAtlasGeodesic = { load };

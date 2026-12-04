@@ -15,7 +15,7 @@
         <div class="grx-row" style="margin-bottom:8px">
           <div>
             <b style="color:${col};font-size:12.5px">${p.canonical}</b>
-            <span style="font-size:10.5px;color:#94a3b8;margin-left:8px">${p.dim} · tissue: ${p.tissue} · silo healed: ${p.silo} · R6 ${p.deg}°</span>
+            <span style="font-size:10.5px;color:#94a3b8;margin-left:8px">${p.dim} · tissue: ${p.tissue} · silo: ${p.silo} · R6 ${p.deg}° · guidestone for HUD look/function</span>
           </div>
           <button class="grx-mini-btn" id="grx-art-close">✕ Close</button>
         </div>

@@ -1,8 +1,10 @@
 // redox/ectoderm-skin.js — 365 Eaten Paintings · 5-Band Redox Prism & 1/π Gaze (<100 lines).
 (function () {
   if (window.GaiaEctodermSkin) return;
-  const st = { data: null, band: 'all', q: '', limit: 36, gazes: 3 };
+  const st = { data: null, band: /ygg|tree|ignition/.test(location.hash) ? 'green' : 'all', q: '', limit: 72, gazes: 3 };
   const COL = { red: '#f87171', ox: '#fb923c', green: '#4ade80', blue: '#60a5fa', violet: '#c084fc' };
+  const CONCEPT = { red: 'will', ox: 'feeling', green: 'breath', blue: 'flow', violet: 'vision' };
+  const HZ = { red: 65.41, ox: 98.0, green: 130.81, blue: 164.81, violet: 196.0 };
 
   async function ensureLoaded() {
     if (st.data) return st.data;
@@ -36,11 +38,11 @@
         <div class="grx-row" style="margin-top:7px">
           <div style="display:flex;flex-wrap:wrap;gap:4px">
             <button class="grx-mini-btn ${st.band === 'all' ? 'on' : ''}" data-bd="all">🌈 ALL (${st.data.total_eaten || 365})</button>
-            <button class="grx-mini-btn ${st.band === 'red' ? 'on' : ''}" data-bd="red" style="color:#fca5a5">🔴 RED 0D (${b.red || 0})</button>
-            <button class="grx-mini-btn ${st.band === 'ox' ? 'on' : ''}" data-bd="ox" style="color:#fdba74">🟠 OX 1D (${b.ox || 0})</button>
-            <button class="grx-mini-btn ${st.band === 'green' ? 'on' : ''}" data-bd="green" style="color:#86efac">🟢 GREEN 2D (${b.green || 0})</button>
-            <button class="grx-mini-btn ${st.band === 'blue' ? 'on' : ''}" data-bd="blue" style="color:#93c5fd">🔵 BLUE 3D (${b.blue || 0})</button>
-            <button class="grx-mini-btn ${st.band === 'violet' ? 'on' : ''}" data-bd="violet" style="color:#d8b4fe">🟣 VIOLET ZK (${b.violet || 0})</button>
+            <button class="grx-mini-btn ${st.band === 'red' ? 'on' : ''}" data-bd="red" style="color:#fca5a5">🔴 seed (${b.red || 0})</button>
+            <button class="grx-mini-btn ${st.band === 'ox' ? 'on' : ''}" data-bd="ox" style="color:#fdba74">☀️ sun_song (${b.ox || 0})</button>
+            <button class="grx-mini-btn ${st.band === 'green' ? 'on' : ''}" data-bd="green" style="color:#86efac">🟢 live_skin (${b.green || 0})</button>
+            <button class="grx-mini-btn ${st.band === 'blue' ? 'on' : ''}" data-bd="blue" style="color:#93c5fd">🔵 volume (${b.blue || 0})</button>
+            <button class="grx-mini-btn ${st.band === 'violet' ? 'on' : ''}" data-bd="violet" style="color:#d8b4fe">🟣 zk (${b.violet || 0})</button>
           </div>
           <input type="search" placeholder="Search 365 paintings (klein, berry, slapp, tmnt, 4th-seat...)" value="${st.q}" data-art-q="1" style="background:#060b14;border:1px solid #334155;color:#e2e8f0;padding:4px 8px;border-radius:6px;font:10.5px monospace;min-width:240px"/>
         </div>
@@ -49,7 +51,7 @@
             <div data-art-idx="${p.idx}" style="cursor:pointer;background:#050912;border:1px solid ${COL[p.band] || '#334155'}66;border-radius:7px;overflow:hidden">
               <img src="${p.url}" alt="${p.title}" loading="lazy" style="width:100%;height:88px;object-fit:cover;display:block"/>
               <div style="padding:4px 6px;font-size:9px">
-                <div style="color:${COL[p.band] || '#86efac'};font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">R6-${String(p.idx).padStart(3, '0')} · ${p.band.toUpperCase()}</div>
+                <div style="color:${COL[p.band] || '#86efac'};font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">R6-${String(p.idx).padStart(3, '0')} · ${CONCEPT[p.band] || p.band}</div>
                 <div style="color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.title}</div>
               </div>
             </div>`).join('')}
@@ -63,12 +65,20 @@
     host.dataset.ectBound = '1';
     host.addEventListener('click', (ev) => {
       const bd = ev.target.closest('[data-bd]');
-      if (bd) { st.band = bd.dataset.bd; st.limit = 36; paintHost(host); }
-      if (ev.target.closest('[data-more-art]')) { st.limit += 60; paintHost(host); }
+      if (bd) {
+        st.band = bd.dataset.bd; st.limit = 72; paintHost(host);
+        if (window.GaiaSpectrum) window.GaiaSpectrum.playTone(HZ[st.band] || 130.8, 0.55);
+      }
+      if (ev.target.closest('[data-more-art]')) { st.limit += 96; paintHost(host); }
       const card = ev.target.closest('[data-art-idx]');
       if (card && st.data) {
         const p = st.data.paintings.find(x => String(x.idx) === card.dataset.artIdx);
-        if (p) { st.gazes += 1; if (window.GaiaEctodermLightbox) window.GaiaEctodermLightbox.open(p); paintHost(host); }
+        if (p) {
+          st.gazes += 1;
+          if (window.GaiaSpectrum) window.GaiaSpectrum.playTone(HZ[p.band] || 130.8, 0.7);
+          if (window.GaiaEctodermLightbox) window.GaiaEctodermLightbox.open(p);
+          paintHost(host);
+        }
       }
     });
     host.addEventListener('input', (ev) => {

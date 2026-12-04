@@ -14,19 +14,20 @@
       <div class="grx-card" style="margin:8px 0">
         <div class="grx-row">
           <div>
-            <strong style="color:#fde68a;font-size:12px">🧬 THE TUBE BODY · 8 Concentric Layers Pulled Around <code>nestgate.io</code></strong>
+            <strong style="color:#e9d5ff;font-size:12px">⬆ nestgate.io TRANS · 8 layers · not the HUD · they cross</strong>
             <span style="font-size:10px;color:#94a3b8;margin-left:8px">Vantage: <b>${s.vantage.toUpperCase()}</b> · ${s.klein ? 'Klein-Inverted' : 'Upright Plumb'}</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:4px">
-            <button class="grx-mini-btn ${s.hooks.q1 ? 'on' : ''}" data-hk="q1">? signal</button>
-            <button class="grx-mini-btn ${s.hooks.q2 ? 'on' : ''}" data-hk="q2">?? klein</button>
-            <button class="grx-mini-btn ${s.hooks.q3 ? 'on' : ''}" data-hk="q3">??? bigband</button>
+            <button class="grx-mini-btn ${s.hooks.q1 ? 'on' : ''}" data-hk="?">? SPACE random</button>
+            <button class="grx-mini-btn ${s.hooks.q2 ? 'on' : ''}" data-hk="??">?? 2D klein</button>
+            <button class="grx-mini-btn ${s.hooks.q3 ? 'on' : ''}" data-hk="???">??? 3D coexist</button>
+            <button class="grx-mini-btn" data-hk="O">O cron</button>
             ${Data.CRON.map(c => `<button class="grx-mini-btn ${s.cron[c.id] ? 'on' : ''}" data-cr="${c.id}" title="${c.hz}">${c.id} ${c.label}</button>`).join('')}
           </div>
         </div>
         <div class="grx-tube" style="font-weight:700;color:#94a3b8;margin-top:8px">
           <div class="grx-cell">⇄ ${leftTitle}</div>
-          <div class="grx-cell tube-col" style="color:#fde68a">✚ nestgate.io TUBE BODY (r)</div>
+          <div class="grx-cell tube-col" style="color:#e9d5ff">✚ nestgate.io TRANS (r)</div>
           <div class="grx-cell">${rightTitle} ⇆</div>
         </div>
         ${rows.map(l => {
@@ -47,8 +48,6 @@
     if (!host || host.dataset.grxBound) return;
     host.dataset.grxBound = '1';
     host.addEventListener('click', (ev) => {
-      const hk = ev.target.closest('[data-hk]');
-      if (hk && Bus) return Bus.toggleHook(hk.dataset.hk);
       const cr = ev.target.closest('[data-cr]');
       if (cr && Bus) return Bus.toggleCron(cr.dataset.cr);
       const ly = ev.target.closest('[data-lyr]');

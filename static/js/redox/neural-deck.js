@@ -23,8 +23,8 @@
     const artCnt = vp.paintings_eaten || 365;
     const rpcStr = state.lastRpcResult ? JSON.stringify(state.lastRpcResult.res).slice(0, 165) : 'Click a neuralAPI RPC capability below';
     const noteBySeat = {
-      out: `<div style="color:#fed7aa;font-size:10.5px;margin-bottom:5px">🔭 <b>i²=-1 · OUTER OUTSIDE (TRANS):</b> 1.7m² Skin Armor (<code>1/π</code> filter) looking IN across Medial Klein Twist (<a href="/outer-face" target="_blank" style="color:#fb923c">/outer-face ↗</a>)</div>`,
-      in: `<div style="color:#99f6e4;font-size:10.5px;margin-bottom:5px">🔬 <b>i⁰=+1 · INNER OUTSIDE (CIS):</b> 32m² Gut Sieve + Cochlea + 3-Axis Vestibular + Berry 🔑 Null Core (<a href="/neural" target="_blank" style="color:#2dd4bf">/neural ↗</a>)</div>`,
+      out: `<div style="color:#fed7aa;font-size:10.5px;margin-bottom:5px">🔭 <b>i²=-1 · OUTER OUTSIDE (TRANS):</b> 1.7m² Skin Armor (<code>1/π</code> filter) · Klein · <a href="/senses#layers" style="color:#fb923c">#layers</a></div>`,
+      in: `<div style="color:#99f6e4;font-size:10.5px;margin-bottom:5px">🔬 <b>i⁰=+1 · INNER OUTSIDE (CIS):</b> Gut sieve · Berry null · <a href="/senses#membrane" style="color:#2dd4bf">#membrane</a></div>`,
       eye: `<div style="color:#e9d5ff;font-size:10.5px;margin-bottom:5px">🎨 <b>i³=-i · 4TH SEAT (π PUPIL):</b> All <b>${artCnt}</b> Paintings eaten across 3 silos into 5-Band Redox (<a href="/paintings" target="_blank" style="color:#c084fc">/paintings ↗</a>)</div>`,
       local: `<div style="color:#86efac;font-size:10.5px;margin-bottom:5px">🏠 <b>i¹=+i · MEDIAL KLEIN FOLD:</b> Where Two Outsides Meet · N:<code>nestGate</code>(Mouth) ⇄ E:<code>eastGate</code>(Stomach)</div>`
     };

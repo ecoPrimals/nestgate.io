@@ -27,7 +27,8 @@
     el = document.createElement('section');
     el.id = 'gaia-vantage-prism';
     el.className = 'grx-prism';
-    const anchor = document.getElementById('hud-ouroboros') || document.getElementById('hud-stage');
+    if (document.getElementById('hud-ouroboros')) return el;
+    const anchor = document.getElementById('hud-stage');
     const wrap = document.querySelector('main.sn-wrap');
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor);
     else if (wrap) wrap.prepend(el);
