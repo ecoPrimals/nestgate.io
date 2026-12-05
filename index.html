@@ -390,13 +390,14 @@ main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:1
     var from = q.get('from') || '';
     var up = q.get('up') || '';
     if (from.indexOf('hud') < 0 && !up && window.top === window) return;
-    var href = up || 'https://hud.primals.eco/senses?sovereign=1&up=1#desks';
+    var href = up || '/senses?sovereign=1&up=1#desks';
     var bar = document.createElement('div');
     bar.id = 'ng-pull-up';
     bar.style.cssText = 'position:sticky;top:0;z-index:9999;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 12px;background:#0b1220ee;border-bottom:1px solid #7dd3fc66;font:12px/1.3 ui-monospace,monospace;color:#cbd5e1';
     bar.innerHTML = '<span style="color:#94a3b8">INNER nestgate</span>' +
-      '<a href="' + href + '" style="border:1px solid #7dd3fc;color:#7dd3fc;border-radius:999px;padding:4px 12px;text-decoration:none">↑ PULL UP · HUD sovereign</a>' +
-      '<a href="https://hud.primals.eco/static/dual-ide.htm?klein=up&at=home&sovereign=1" style="border:1px solid #fde047;color:#fde047;border-radius:999px;padding:4px 12px;text-decoration:none">↑ dual-ide</a>' +
+      '<a href="' + href + '" data-strand="desk" data-tf-dive="up" style="border:1px solid #7dd3fc;color:#7dd3fc;border-radius:999px;padding:4px 12px;text-decoration:none">↑ PULL UP · HUD IDE</a>' +
+      '<a href="./as/primals.eco/" data-strand="land" style="border:1px solid #86efac;color:#86efac;border-radius:999px;padding:4px 12px;text-decoration:none">↑ primals land</a>' +
+      '<a href="./static/dual-ide.htm?klein=up&at=home&sovereign=1" style="border:1px solid #fde047;color:#fde047;border-radius:999px;padding:4px 12px;text-decoration:none">↑ dual-ide</a>' +
       '<span style="color:#fde68a">o.69.0.96.O</span>';
     document.addEventListener('DOMContentLoaded', function () {
       document.body.insertBefore(bar, document.body.firstChild);
@@ -858,17 +859,18 @@ setInterval(rotatePainting, 20000);
 <section id="ng-corona-stage" aria-label="ecliptic corona · living gut" style="max-width:1100px;margin:0 auto 24px;padding:0 12px"></section>
 <script>
 (function(){
-  // BODY (this page) unrolls layers. Orientation AGAINST the HUD = one SKIN pore → hud.primals.eco.
-  // Old table pointed at missing static/*.html; every miss re-served nestgate → duplicate BODY thumbs in layers.
-  var SKIN = 'https://hud.primals.eco/senses';
+  // BODY unrolls layers. HUD IDE = persistent chrome · land = primals.eco · dissolve = hud.primals.eco
+  // /as/ keeps nestgate↔HUD on the same gaia-hud tube.
+  var SKIN = '/senses';
   var HUDS = [ // id, label, what it is, layer, face, url — deduped · real faces only · AGAINST HUD
-    ['hud-skin','HUD · SKIN',  'singular orientation AGAINST the HUD · skin above this body', 'skin',  'cis',   SKIN + '?from=nest-body&organ=skin'],
+    ['hud-skin','HUD · IDE',   'persistent human-browser IDE · skin above this body',         'skin',  'cis',   SKIN + '?from=nest-body&organ=skin'],
     ['github',  'GitHub ↑',    'ABOVE the SKIN · written UPPER',                               'skin',  'trans', 'https://github.com/ecoPrimals'],
     ['desk',    'desk ↑',      'SKIN desk pore · sovereign',                                   'brain', 'trans', SKIN + '?sovereign=1&up=1#desks'],
-    ['kevin',   'kevin · ME',  'ME face on the heart ring',                                    'heart', 'cis',   'https://kevin.primals.eco/'],
-    ['primals', 'primals · near','NEAR this BODY · IN mouth',                                  'guts',  'cis',   'https://primals.eco/'],
-    ['water',   'water',       'GUT leak · catch & release',                                   'guts',  'trans', 'https://water.primals.eco/'],
-    ['detroit', 'detroit',     'public record',                                                'muscle','trans', 'https://detroit.primals.eco/']
+    ['kevin',   'kevin · ME',  'ME face on the heart ring',                                    'heart', 'cis',   '/as/kevin.primals.eco/'],
+    ['primals', 'primals · land','LANDING ABOVE water · NEAR this BODY',                       'guts',  'cis',   '/as/primals.eco/'],
+    ['water',   'water',       'BELOW land · Old Faithful',                                    'guts',  'trans', '/as/water.primals.eco/'],
+    ['detroit', 'detroit',     'public record',                                                'muscle','trans', '/as/detroit.primals.eco/'],
+    ['dissolve','DISSOLVE',    'hud.primals.eco dissolve page',                                'skin',  'trans', '/as/hud.primals.eco/']
   ].map(function(h){ return {id:h[0], label:h[1], say:h[2], layer:h[3], face:h[4], url:h[5], state:0}; });
   // dedupe by origin+path (keep first = SKIN orientation wins)
   (function(){
