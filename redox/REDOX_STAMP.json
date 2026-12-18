@@ -1,0 +1,11 @@
+{
+  "stamp": "nestgate-redox-hoist",
+  "source": "protists/nestgateSurface",
+  "at": "2026-12-18T01:03:09Z",
+  "faces": {
+    "tube_index": "/",
+    "redox_spa": "/redox/",
+    "shell": "/nestgate.html"
+  },
+  "law": "NO hand JS jelly — emit only"
+}
